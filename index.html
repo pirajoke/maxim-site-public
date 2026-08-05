@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxim Grachev — Project Manager</title>
+    <meta name="description" content="Maxim Grachev — Project Manager based in Paris. Digital solutions, AI & automation, business development. SKEMA Business School, Sorbonne.">
+    <meta name="author" content="Maxim Grachev">
+    <link rel="canonical" href="https://maximgrachev.meshly.fr/">
+    <meta property="og:title" content="Maxim Grachev — Project Manager">
+    <meta property="og:description" content="Project Manager based in Paris. Digital solutions, AI & automation, business development.">
+    <meta property="og:image" content="https://maximgrachev.meshly.fr/photo.png">
+    <meta property="og:url" content="https://maximgrachev.meshly.fr/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://buy.stripe.com https://checkout.stripe.com; script-src 'self' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="preload" as="image" href="img/optimized/maxim-portrait-640.jpg" imagesrcset="img/optimized/maxim-portrait-640.jpg 640w, img/optimized/maxim-portrait-960.jpg 960w" imagesizes="(max-width: 768px) 78vw, 340px" fetchpriority="high">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "name": "Maxim Grachev — Project Manager",
+      "url": "https://maximgrachev.meshly.fr/",
+      "description": "Maxim Grachev is a Paris-based digital project manager and business developer working on AI, automation, low-code systems and digital solutions.",
+      "image": "https://maximgrachev.meshly.fr/photo.png",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Maxim Grachev",
+        "url": "https://maximgrachev.meshly.fr/",
+        "image": "https://maximgrachev.meshly.fr/photo.png",
+        "jobTitle": "Digital Project Manager & Business Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Paris",
+          "addressCountry": "FR"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "SKEMA Business School"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Université Paris 1 Panthéon-Sorbonne"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/maxime-grachev-management-paris/",
+          "https://www.instagram.com/dvizh_max/",
+          "https://t.me/PiraJoke",
+          "https://github.com/pirajoke"
+        ]
+      }
+    }
+    </script>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260708a">
+</head>
+<body>
+    <!-- Glow line -->
+    <div class="glow-line"></div>
+
+    <!-- Cursor follower -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <!-- logo removed -->
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-social">
+            <a href="https://www.linkedin.com/in/maxime-grachev-management-paris/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a href="https://www.instagram.com/dvizh_max/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0 12 12 0 0011.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="mailto:maximegrachev@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+        </div>
+        <button class="nav-menu" id="navMenu" aria-label="Menu">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-brick-wall" aria-hidden="true"></div>
+        <div class="hero-inner">
+            <div class="hero-photo">
+                <div class="hero-photo-frame">
+                    <img
+                        src="img/optimized/maxim-portrait-640.jpg"
+                        srcset="img/optimized/maxim-portrait-640.jpg 640w, img/optimized/maxim-portrait-960.jpg 960w"
+                        sizes="(max-width: 768px) 78vw, 340px"
+                        width="499"
+                        height="640"
+                        alt="Maxim Grachev"
+                        fetchpriority="high"
+                        decoding="async">
+                </div>
+                <div class="hero-photo-decor"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <span class="tag-dot"></span>
+                    <span>Available for projects</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line"><span class="title-word" data-text="MAXIM">MAXIM</span></span>
+                    <span class="title-line"><span class="title-word" data-text="GRACHEV">GRACHEV</span></span>
+                </h1>
+                <p class="hero-subtitle">Digital Project Manager & Business Developer</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="20">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Projects delivered</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="5">0</span>
+                        <span class="stat-label">Languages spoken</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="2">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Years experience</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span>Project Management</span>
+            <span class="orange-fill">AI & Automation</span>
+            <span>Business Development</span>
+            <span class="orange-fill">Digital Solutions</span>
+            <span>Low-Code</span>
+            <span class="orange-fill">Agile/Scrum</span>
+            <span>Project Management</span>
+            <span class="orange-fill">AI & Automation</span>
+            <span>Business Development</span>
+            <span class="orange-fill">Digital Solutions</span>
+            <span>Low-Code</span>
+            <span class="orange-fill">Agile/Scrum</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="section-container">
+            <div class="section-label">
+                <span class="label-number">01</span>
+                <span class="label-text">About</span>
+                <span class="label-line"></span>
+            </div>
+            <div class="about-grid">
+                <div class="about-left">
+                    <h2 class="char-reveal">I deliver digital projects<br><span class="text-orange">that drive results.</span></h2>
+                </div>
+                <div class="about-right">
+                    <p class="reveal-up">Project manager graduated from SKEMA Business School with international experience in digital project management. Passionate about workflow optimization via n8n, low-code solutions, and AI-driven tools.</p>
+                    <p class="reveal-up">Co-founder of a food tech startup and certified Agile practitioner. I combine multicultural perspective with technical expertise to deliver impactful projects across digital signage, SaaS, and AI-driven solutions.</p>
+                    <div class="about-skills reveal-up">
+                        <div class="skill-tag">Agile/Scrum</div>
+                        <div class="skill-tag">SQL</div>
+                        <div class="skill-tag">Power BI</div>
+                        <div class="skill-tag">Jira</div>
+                        <div class="skill-tag">n8n</div>
+                        <div class="skill-tag">AI Prompting</div>
+                        <div class="skill-tag">Notion</div>
+                        <div class="skill-tag">Excel VBA</div>
+                        <div class="skill-tag">Cursor</div>
+                        <div class="skill-tag">Low-Code</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="education-block reveal-up">
+                <h3 class="subsection-title">Education</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2025–2026</span>
+                        <div class="timeline-content">
+                            <h4>SKEMA Business School</h4>
+                            <p>Master 2 — MS Management de Projet et Programmes</p>
+                        </div>
+                        <span class="timeline-thesis">Data Fragmentation in B2B and Graph Solutions</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2023–2024</span>
+                        <div class="timeline-content">
+                            <h4>Université Paris 1 Panthéon-Sorbonne</h4>
+                            <p>M1 — Développement et aménagement des territoires</p>
+                            <span style="font-size: 12px; color: var(--gray); font-weight: 300;">(Additional course: Piscine — École 42)</span>
+                        </div>
+                        <span class="timeline-thesis">Sustainable Tourism Development Strategies</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2022–2023</span>
+                        <div class="timeline-content">
+                            <h4>Université Paris-Sorbonne (Paris IV)</h4>
+                            <p>Géographie et aménagement</p>
+                        </div>
+                        <span class="timeline-thesis">Urban Planning & Spatial Analysis</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2018–2022</span>
+                        <div class="timeline-content">
+                            <h4>Moscow State University (MSU)</h4>
+                            <p>International Relations</p>
+                        </div>
+                        <span class="timeline-thesis">International Relations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="languages-block reveal-up">
+                <h3 class="subsection-title">Languages</h3>
+                <div class="lang-grid">
+                    <div class="lang-item">
+                        <span class="lang-name">Russian</span>
+                        <div class="lang-bar"><div class="lang-fill" data-width="100"></div></div>
+                        <span class="lang-level">C2</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">English</span>
+                        <div class="lang-bar"><div class="lang-fill" data-width="85"></div></div>
+                        <span class="lang-level">C1</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">French</span>
+                        <div class="lang-bar"><div class="lang-fill" data-width="85"></div></div>
+                        <span class="lang-level">C1</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Spanish</span>
+                        <div class="lang-bar"><div class="lang-fill" data-width="30"></div></div>
+                        <span class="lang-level">A2</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Italian</span>
+                        <div class="lang-bar"><div class="lang-fill" data-width="30"></div></div>
+                        <span class="lang-level">A2</span>
+                    </div>
+                </div>
+                <!-- Language Marquee -->
+                <div class="lang-marquee">
+                    <div class="lang-marquee-track">
+                        <span>BONJOUR</span><span class="orange">HELLO</span><span>CIAO</span><span class="orange">HOLA</span><span>ПРИВЕТ</span>
+                        <span>BONJOUR</span><span class="orange">HELLO</span><span>CIAO</span><span class="orange">HOLA</span><span>ПРИВЕТ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience" id="experience">
+        <div class="section-container">
+            <div class="section-label">
+                <span class="label-number">02</span>
+                <span class="label-text">Experience</span>
+                <span class="label-line"></span>
+            </div>
+            <div class="exp-list">
+                <div class="studio-run">
+                    <div class="studio-run-header reveal-up">
+                        <div>
+                            <span class="studio-kicker">Freelance Practice</span>
+                            <h3>Grachev AI Studio</h3>
+                            <p>Independent studio activity focused on AI products, automation systems, and client websites. The three experiences below are framed as freelance studio engagements: strategy, product delivery, production deployment, and visual proof.</p>
+                        </div>
+                        <div class="studio-run-meta">
+                            <span>Mar – Jun 2026</span>
+                            <strong>3 studio projects</strong>
+                        </div>
+                    </div>
+                    <div class="studio-run-pills reveal-up">
+                        <span>AI Product</span>
+                        <span>Client Website</span>
+                        <span>Voice Automation</span>
+                    </div>
+
+                <div class="exp-card studio-work-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>AI Psychology Platform</h3>
+                            <span class="exp-company">Grachev AI Studio — Freelance / Mirror of Communication</span>
+                        </div>
+                        <span class="exp-date">May – Jun 2026</span>
+                    </div>
+                    <p class="exp-context">Studio context: independent AI product work under Grachev AI Studio, covering Telegram bot UX, admin operations, billing logic, analytics, and model routing from concept to live product.</p>
+                    <ul class="exp-details">
+                        <li>Built an AI psychology and communication companion in Telegram for reflective conversations, emotional unpacking, and decision clarity</li>
+                        <li>Designed the admin platform for users, groups, billing, AI model routing, bot profile texts, and operational service controls</li>
+                        <li>Implemented monetization logic: subscription packages, manual payment grants, reply balances, token tracking, and group billing rules</li>
+                        <li>Created product analytics for AI replies, user activity, revenue, AI costs, profit, and latest operational events</li>
+                        <li>Configured multi-model AI routing across Claude Opus, Sonnet, and Haiku for replies, summaries, hints, and fallback behavior</li>
+                    </ul>
+                    <div class="exp-gallery mirror-gallery">
+                        <img class="bot-shot" src="img/mirror-bot-1.webp" alt="Contact Mirror Telegram bot intro" data-project="Mirror — Telegram Bot Intro" data-badge="AI Psychology Platform" data-desc="Telegram bot onboarding flow introducing Contact Mirror as a calm AI companion for reflective conversations, thoughts, feelings, difficult situations, relationships, and decisions." data-tags="Telegram Bot,Onboarding,Bot UX,AI Companion">
+                        <img class="bot-shot" src="img/mirror-bot-2.webp" alt="Contact Mirror Telegram bot support flow" data-project="Mirror — Support Conversation Flow" data-badge="AI Psychology Platform" data-desc="Telegram bot interaction showing the support positioning: everyday worries, emotions, decisions, perspective, and judgment-free conversation prompts." data-tags="Telegram Bot,Conversation Design,Support UX">
+                        <img class="bot-shot" src="img/mirror-bot-3.webp" alt="Contact Mirror Telegram bot voice interaction" data-project="Mirror — Voice Interaction" data-badge="AI Psychology Platform" data-desc="Voice-enabled Telegram interaction where the bot reflects the user's message and explains its calm mirror approach. Personal name in the response is redacted." data-tags="Voice Message,Telegram Bot,AI Reflection,Privacy">
+                        <img src="img/mirror-1.webp" alt="Mirror admin dashboard" data-project="Mirror — Product Dashboard" data-badge="AI Psychology Platform" data-desc="Admin dashboard for product status, AI reply volume, revenue, profit, requests, latest events, and short activity snapshots. User identifiers are redacted." data-tags="Dashboard,Product Analytics,AI Ops,Telegram">
+                        <img src="img/mirror-2.webp" alt="Mirror users and balance console" data-project="Mirror — User &amp; Balance Console" data-badge="AI Psychology Platform" data-desc="User operations workspace for reply balances, token usage, manual grants, and activity review. Personal names, handles, IDs, and timestamps are redacted." data-tags="Admin Panel,Users,Balances,Privacy">
+                        <img src="img/mirror-3.webp" alt="Mirror group billing settings" data-project="Mirror — Group Billing Rules" data-badge="AI Psychology Platform" data-desc="Group chat billing policy: choose whether the initiator, owner, or group balance covers AI actions in shared conversations." data-tags="Group Billing,Telegram,Product Rules">
+                        <img class="gallery-hidden" src="img/mirror-4.webp" alt="Mirror economics dashboard" data-project="Mirror — Unit Economics" data-badge="AI Psychology Platform" data-desc="Economics workspace for tracking requests, revenue, AI cost, and profit per user. Personal names and activity timestamps are redacted." data-tags="Unit Economics,Revenue,AI Cost,Profit">
+                        <img class="gallery-hidden" src="img/mirror-5.webp" alt="Mirror AI model routing" data-project="Mirror — AI Model Routing" data-badge="AI Psychology Platform" data-desc="Model routing console for reply quality, summary generation, hints, quests, and fallback behavior across Claude Opus, Sonnet, and Haiku." data-tags="Claude,Model Routing,AI Quality,Cost Control">
+                        <img class="gallery-hidden" src="img/mirror-6.webp" alt="Mirror billing management" data-project="Mirror — Subscription Billing" data-badge="AI Psychology Platform" data-desc="Billing management for subscription packages, reply quotas, payment links, manual grants, support offers, and AI cost controls." data-tags="Billing,Subscriptions,Payments,Reply Quotas">
+                        <img class="gallery-hidden" src="img/mirror-7.webp" alt="Mirror bot profile settings" data-project="Mirror — Bot Profile &amp; Texts" data-badge="AI Psychology Platform" data-desc="Bot profile and text management for Russian and English flows, including start text, support text, admin access, and service maintenance actions." data-tags="Bot UX,Localization,Admin Tools,Telegram">
+                    </div>
+                    <div class="exp-tags">
+                        <span>AI Psychology</span><span>Telegram Bot</span><span>Admin Dashboard</span><span>Claude</span><span>Billing</span><span>Product Analytics</span>
+                    </div>
+                </div>
+
+                <div class="exp-card studio-work-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Website Developer</h3>
+                            <span class="exp-company">Grachev AI Studio — Freelance / The Advance Group (TAG)</span>
+                        </div>
+                        <span class="exp-date">May 2026</span>
+                    </div>
+                    <p class="exp-context">Studio context: client website delivery under Grachev AI Studio, including visual system implementation, responsive UX, content structure, Vercel deployment, and review-cycle fixes.</p>
+                    <ul class="exp-details">
+                        <li>Built and iterated a production website for TAG, a New York political consulting, lobbying, communications, and campaign strategy firm</li>
+                        <li>Developed a polished React/Next.js experience with homepage storytelling, services sections, projects page, team visuals, and responsive layouts</li>
+                        <li>Implemented interactive service tabs, client logo sections, project showcases, video-led content blocks, and a compact conversion-focused footer</li>
+                        <li>Managed Vercel production deployments, QA passes, mobile fixes, and visual polish across multiple client review iterations</li>
+                        <li>Converted legacy content and real team/client assets into a modern portfolio-style website structure</li>
+                    </ul>
+                    <div class="exp-gallery tag-gallery">
+                        <div class="gallery-video-tile" role="button" tabindex="0" aria-label="TAG website video walkthrough" data-video-src="img/tag-website-video.mp4" data-project="TAG Website — Video Walkthrough" data-badge="Client Website" data-desc="Video walkthrough of the TAG website experience: premium political consulting positioning, services, projects, team content, and production-ready responsive UI." data-tags="Video,Website,Next.js,Vercel">
+                            <video src="img/tag-website-video.mp4" poster="img/tag-website-1.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
+                            <span class="gallery-video-play" aria-hidden="true"></span>
+                        </div>
+                        <img src="img/tag-website-1.jpg" alt="TAG website hero section" data-project="TAG Website — Hero Experience" data-badge="Client Website" data-desc="Homepage hero for The Advance Group with NYC visual identity, premium campaign positioning, navigation, and clear contact CTA." data-tags="Homepage,Brand System,Political Consulting">
+                        <img src="img/tag-website-2.jpg" alt="TAG website services and client logos" data-project="TAG Website — Services &amp; Clients" data-badge="Client Website" data-desc="Services overview and trusted-by-leaders section combining lobbying, campaigns, communications, and design into a polished client-facing website flow." data-tags="Services,Client Logos,UX">
+                        <img src="img/tag-website-3.jpg" alt="TAG website client logo marquee" data-project="TAG Website — Client Trust Section" data-badge="Client Website" data-desc="Client logo section designed for credibility and motion-led scanning, supporting the firm's long-term track record and public-sector positioning." data-tags="Client Proof,Marquee,Visual Polish">
+                        <img src="img/tag-website-4.jpg" alt="TAG website impact metrics" data-project="TAG Website — Impact Metrics" data-badge="Client Website" data-desc="Impact and results section presenting TAG's years of experience, campaign outcomes, and trust indicators through a clean editorial layout." data-tags="Impact Metrics,Editorial Layout,Responsive Design">
+                        <img src="img/tag-website-5.jpg" alt="TAG website about and video section" data-project="TAG Website — About &amp; Video Section" data-badge="Client Website" data-desc="About section combining firm positioning, leadership story, embedded video content, and clear internal navigation into the project narrative." data-tags="About Page,Video Block,Storytelling">
+                        <img src="img/tag-website-6.jpg" alt="TAG website team section" data-project="TAG Website — Team Section" data-badge="Client Website" data-desc="Team presentation area with real profile assets, structured biographies, and a polished layout for a consulting firm's public credibility." data-tags="Team Page,Profiles,Content Design">
+                        <img src="img/tag-website-7.jpg" alt="TAG website projects page" data-project="TAG Website — Projects Page" data-badge="Client Website" data-desc="Creative projects page presenting campaign videos, print concepts, direct-response work, and portfolio content in a premium editorial interface." data-tags="Projects,Portfolio,Campaign Creative">
+                    </div>
+                    <div class="exp-tags">
+                        <span>Website</span><span>Next.js</span><span>React</span><span>Vercel</span><span>Responsive Design</span><span>Client Website</span>
+                    </div>
+                </div>
+
+                <div class="exp-card studio-work-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>AI Sales Voice Agent Developer</h3>
+                            <span class="exp-company">Grachev AI Studio — Freelance / European Fuel Card &amp; Transport Platform</span>
+                        </div>
+                        <span class="exp-date">Mar – Apr 2026</span>
+                    </div>
+                    <p class="exp-context">Studio context: freelance AI automation delivery under Grachev AI Studio, combining outbound voice calls, Telegram operations tooling, cost tracking, and production pipeline management.</p>
+                    <ul class="exp-details">
+                        <li>Built a production-ready AI voice agent that conducts outbound sales calls in Polish to promote an analytics product</li>
+                        <li>Full conversation flow: greeting → qualification → product pitch → objection handling → activation link delivery via SMS/email</li>
+                        <li>Integrated Vapi.ai, Deepgram Nova-3, ElevenLabs TTS, Twilio telephony, and GPT-4o-mini into a unified calling pipeline</li>
+                        <li>Developed Telegram control panel for operations: start calls, manage leads, monitor billing, view transcripts</li>
+                        <li>Achieved €0.70 per 3-min call with natural Polish voice and real-time cost tracking per call</li>
+                    </ul>
+                    <div class="exp-gallery sales-gallery">
+                        <img src="img/fastdata-1.webp" alt="FastData Dashboard" data-project="FastData — Analytics Dashboard" data-badge="Voice Agent" data-desc="Real-time dashboard with call metrics: 87 total calls, 33% conversion rate, €0.045 avg cost per call. Tracks outcomes, durations, and Twilio billing." data-tags="Dashboard,Analytics,Metrics,Twilio">
+                        <img src="img/fastdata-2.webp" alt="FastData Calls View" data-project="FastData — Call Workspace" data-badge="Voice Agent" data-desc="Call management workspace with filtering by company, contact, outcome, and status. Includes call summaries, CSV export, and detailed per-call views." data-tags="CRM,Call Management,Database,PostgreSQL">
+                        <img class="bot-shot" src="img/fastdata-3.webp" alt="Telegram Bot Menu" data-project="FastData — Telegram Control Panel" data-badge="Telegram Bot" data-desc="Telegram bot with full control panel: overview, billing, queue, history, lead management, prompt editing, and live PostgreSQL browser — all from mobile." data-tags="Telegram,Bot,Control Panel,Mobile">
+                        <img class="bot-shot" src="img/fastdata-4.webp" alt="Telegram Add Lead" data-project="FastData — Lead Management" data-badge="Telegram Bot" data-desc="Add Lead mode: guided flow for adding new leads via Telegram. Data syncs to Lead Registry and PostgreSQL, automatically queued for calling." data-tags="Lead Management,CRM,Telegram,Automation">
+                        <img class="bot-shot" src="img/fastdata-5.webp" alt="Telegram Prompt Editor" data-project="FastData — Prompt Management" data-badge="Telegram Bot" data-desc="Prompt update mode accessible from Telegram: modify AI agent's conversation script, schedule calls in Warsaw time, run system checks — all without touching code." data-tags="Prompt Engineering,DevOps,Telegram,Remote Management">
+                    </div>
+                    <div class="exp-tags">
+                        <span>AI Voice Agent</span><span>Vapi.ai</span><span>Python</span><span>Twilio</span><span>ElevenLabs</span><span>GPT-4o-mini</span><span>Telegram Bot</span>
+                    </div>
+                </div>
+                </div>
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Creator — Personal Operational System</h3>
+                            <span class="exp-company">Independent Project</span>
+                        </div>
+                        <span class="exp-date">Feb 2026 – Present</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Built a full personal operational system: Krisp → Obsidian → Claude Code → Telegram — unified context pipeline</li>
+                        <li>Automated meeting capture, transcript analysis, and knowledge base indexing with AI agents</li>
+                        <li>Context-aware model training on personal data — decisions, notes, and project history</li>
+                        <li>Structured knowledge storage in Obsidian vault with automated sync and version control</li>
+                        <li>Instant presentation generation (PPT) from meeting notes and project context</li>
+                    </ul>
+                    <div class="ops-pipeline">
+                        <div class="pipeline-step">
+                            <div class="pipeline-icon">
+                                <img src="img/icon-krisp.webp" alt="Krisp" width="80" height="80">
+                            </div>
+                            <span>Krisp</span>
+                            <small>Voice capture</small>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-step">
+                            <div class="pipeline-icon">
+                                <img src="img/icon-obsidian.webp" alt="Obsidian" width="80" height="80">
+                            </div>
+                            <span>Obsidian</span>
+                            <small>Knowledge base</small>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-step">
+                            <div class="pipeline-icon">
+                                <img src="img/icon-claude.webp" alt="Claude" width="80" height="80">
+                            </div>
+                            <span>Claude</span>
+                            <small>AI processing</small>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-step">
+                            <div class="pipeline-icon">
+                                <img src="img/icon-telegram.webp" alt="Telegram" width="80" height="80">
+                            </div>
+                            <span>Telegram</span>
+                            <small>Delivery & alerts</small>
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>AI Agents</span><span>Krisp</span><span>Obsidian</span><span>Claude Code</span><span>Telegram Bot</span><span>Automation</span>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Digital Project Manager</h3>
+                            <span class="exp-company">INOVSHOP Group — Paris, FR</span>
+                        </div>
+                        <span class="exp-date">Jan 2025 – Feb 2026 <span class="exp-duration">1 yr+</span></span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Managed 15 digital & phygital projects simultaneously in Agile environment (planning, operational tracking)</li>
+                        <li>Tracked maintenance tickets via Harvest & GitLab in coordination with technical teams</li>
+                        <li>Led website redesign of inovshop.com — stakeholder coordination, RACI roles, action tracking on Asana</li>
+                        <li>Supported Tab'Shop POS digitalization: ticket management, PDV data exports, platform maintenance</li>
+                        <li>Contributed to field deployments: mini-PC, routers, Raspberry Pi, digital signage hardware (slimscreen, LG, Android)</li>
+                    </ul>
+                    <div class="exp-gallery inovshop-gallery">
+                        <img src="img/inovshop-1.webp" alt="Boulanger Multi-écoute" data-project="Boulanger — Multi-écoute" data-badge="INOVSHOP Group" data-desc="Connected multiple headphone brands to a single player to improve in-store active listening experience. Conducted phygital solution testing and assembled the full solution with step-by-step documentation." data-tags="Phygital,Boulanger,Active Listening,Testing">
+                        <img src="img/inovshop-2.webp" alt="Amazon Parapharmacie" data-project="Amazon Parapharmacie — Italy" data-badge="INOVSHOP Group" data-desc="Digital signage deployment for Amazon's first physical store in Italy — Amazon Parapharmacie &amp; Beauty in Milan. Configured ~50 Slimscreen displays on Inovhub platform. Device/MAC association for centralized management. Media testing and on-site support for installed screens (stabilization, field assistance). Multi-site deployment across Italy." data-tags="Amazon,Slimscreen,Inovhub,Digital Signage,Italy,Multi-site">
+                        <img src="img/inovshop-3.webp" alt="Inovshop digital display" data-project="Microsoft Xbox — FNAC" data-badge="INOVSHOP Group" data-desc="Digital signage deployment for Microsoft Xbox at FNAC stores across France. Configured ~30 Raspberry Pi 4 units and associated them on Inovhub platform for centralized management. Device/MAC association, media testing, and on-site support for installed screens (stabilization, field assistance). Multi-site deployment across France." data-tags="Microsoft,Xbox,FNAC,Raspberry Pi,Inovhub,France,Multi-site">
+                        <img class="gallery-hidden" src="img/inovshop-4.webp" alt="Linvosges in-store digital display" data-project="Linvosges — In-store Digital Display" data-badge="INOVSHOP Group" data-desc="In-store connected display inside a Linvosges retail space. Field validation of screen integration, content rendering, and retail user experience in a live store environment." data-tags="Linvosges,Digital Signage,Retail UX,Field Testing">
+                        <img class="gallery-hidden" src="img/inovshop-5.webp" alt="Amazon Salon retail experience" data-project="Amazon Salon — Beauty Retail Experience" data-badge="INOVSHOP Group" data-desc="Beauty retail environment reference for phygital user experience: embedded screens, branded shelves, and digital content integrated into the in-store journey." data-tags="Amazon Salon,Beauty Retail,Phygital,Retail UX">
+                        <img class="gallery-hidden" src="img/inovshop-6.webp" alt="L'Oréal Paris connected product display" data-project="L'Oréal Paris — Connected Product Display" data-badge="INOVSHOP Group" data-desc="Connected product presentation combining physical product handling with embedded digital content. UX reference for beauty retail interaction and digital signage." data-tags="L'Oréal,Connected Display,Beauty Tech,Retail UX">
+                        <img class="gallery-hidden" src="img/inovshop-7.webp" alt="Bang & Olufsen active listening display" data-project="Bang &amp; Olufsen — Active Listening Display" data-badge="INOVSHOP Group" data-desc="Premium audio retail display with headphones, speakers, and product selectors. Field UX reference for multi-device active listening and in-store product discovery." data-tags="Bang &amp; Olufsen,Audio Retail,Active Listening,UX">
+                        <img class="gallery-hidden" src="img/inovshop-8.webp" alt="Tab'Shop POS retail media deployment" data-project="Tab'Shop — POS &amp; Retail Media" data-badge="INOVSHOP Group" data-desc="Point-of-sale environment with customer-facing screens, shelf signage, and checkout constraints. Field view for POS digitalization, retail media, and in-store deployment." data-tags="Tab'Shop,POS,Retail Media,Digital Signage,Field Deployment">
+                    </div>
+                    <div class="exp-tags">
+                        <span>Digital Signage</span><span>Agile</span><span>GitLab</span><span>Harvest</span><span>Raspberry Pi</span><span>RACI</span>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Director of Growth Department</h3>
+                            <span class="exp-company">TastyAlmaty — Almaty, KZ</span>
+                        </div>
+                        <span class="exp-date">Oct – Dec 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Identified and pursued B2B partnerships with coworking spaces, gyms, and yoga studios in Almaty</li>
+                        <li>Market analysis & commercial offer preparation for healthy food delivery</li>
+                        <li>Built distribution network across the city for the food tech startup</li>
+                    </ul>
+                    <div class="exp-gallery">
+                        <img src="img/tasty-1.webp" alt="TastyAlmaty food" data-project="TastyAlmaty — Healthy Food Delivery" data-badge="Startup" data-desc="Co-founded a healthy food delivery startup in Almaty, Kazakhstan. Built B2B partnerships with coworking spaces, gyms, and yoga studios. Developed distribution network across the city." data-tags="Food Tech,B2B,Growth,Almaty">
+                        <img src="img/tasty-2.webp" alt="TastyAlmaty meals" data-project="TastyAlmaty — Meal Prep Service" data-badge="Startup" data-desc="Developed and scaled a healthy meal prep service targeting health-conscious professionals in Almaty. Managed client feedback loop to improve product quality." data-tags="Meal Prep,Health,Customer Feedback">
+                        <img src="img/tasty-3.webp" alt="TastyAlmaty delivery" data-project="TastyAlmaty — Distribution Network" data-badge="Startup" data-desc="Built partnerships with coworking spaces, yoga studios, and sports clubs across Almaty for healthy food delivery distribution points." data-tags="Partnerships,Distribution,B2B">
+                    </div>
+                    <div class="exp-tags">
+                        <span>B2B Sales</span><span>Food Tech</span><span>Growth</span><span>Partnerships</span>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Client Relations Manager</h3>
+                            <span class="exp-company">Paris Olympic Games 2024</span>
+                        </div>
+                        <span class="exp-date">Jul – Aug 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Managed client & guest relations during the Olympic Games</li>
+                    </ul>
+                    <div class="exp-tags">
+                        <span>Events</span><span>Client Relations</span><span>Olympics</span>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Digital Project Manager</h3>
+                            <span class="exp-company">GPTapBot</span>
+                        </div>
+                        <span class="exp-date">May – Jun 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Co-created a Telegram chatbot unifying Midjourney, ChatGPT, DALL-E, file converter & text-to-speech in one interface</li>
+                        <li>Simplified access to top AI tools — no complicated registrations or expensive subscriptions</li>
+                        <li>First tap-to-ask model with gamified token earning system</li>
+                    </ul>
+                    <div class="exp-gallery">
+                        <img src="img/gptapbot-1.webp" alt="GPTapBot mascot" data-project="GPTapBot — AI Telegram Bot" data-badge="Product" data-desc="Unified access to Midjourney, ChatGPT, DALL-E, file converter and text-to-speech in one Telegram bot. Simplified AI for everyone — no complex registrations or expensive subscriptions. First tap-to-ask model with gamified token earning." data-tags="AI,Telegram,ChatGPT,Midjourney,DALL-E">
+                        <img src="img/gptapbot-2.webp" alt="GPTapBot interface" data-project="GPTapBot — Chat Interface" data-badge="Product" data-desc="Built an intuitive chat interface allowing users to interact with multiple AI models seamlessly. Integrated Midjourney image generation, ChatGPT conversations, and file conversion in a single bot." data-tags="UX,Bot Design,AI Integration">
+                    </div>
+                    <div class="exp-tags">
+                        <span>AI</span><span>Telegram Bot</span><span>Product</span><span>ChatGPT</span><span>Midjourney</span>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>AI Content Creator</h3>
+                            <span class="exp-company">TikTok — Viral AI Content</span>
+                        </div>
+                        <span class="exp-date">Jan – Apr 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Created viral AI-generated content strategy on TikTok — 100% AI-powered production pipeline</li>
+                        <li>Grew two accounts to 250K and 130K followers in just 1.5 months</li>
+                        <li>Leveraged AI tools for video scripting, voiceover, visuals, and trend analysis</li>
+                    </ul>
+                    <div class="exp-tags">
+                        <span>AI</span><span>TikTok</span><span>Viral Content</span><span>Growth</span><span>Content Strategy</span>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal-up">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Sales Representative</h3>
+                            <span class="exp-company">Heliofold Solar</span>
+                        </div>
+                        <span class="exp-date">Sep 2023 – Jan 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Built & managed commercial pipeline for energy/tech solutions</li>
+                        <li>Lead prospecting, presentations & closing deals</li>
+                    </ul>
+                    <div class="exp-gallery">
+                        <img src="img/heliofold-1.webp" alt="HelioPort Solar Carports" data-project="HelioPort — Solar Car-Ports" data-badge="Heliofold Solar" data-desc="Solar carports with steel support columns, beams, and roofing elements. Deployable on retail, residential, and industrial parking lots. 3 kWp per parking lot." data-tags="Solar,Carports,B2B,Energy">
+                        <img src="img/heliofold-2.webp" alt="HelioWatt Battery Storage" data-project="HelioWatt — Containerized Battery Storage" data-badge="Heliofold Solar" data-desc="Containerized ready-to-use battery storage units from 256 to 1024 kWh. LiFePO4 batteries, 8000+ cycles, supports on-grid and off-grid applications." data-tags="Battery,Storage,Energy,Industrial">
+                        <img src="img/heliofold-3.webp" alt="HelioFold Solar System" data-project="HelioFold — Foldable On-Ground Solar System" data-badge="Heliofold Solar" data-desc="Pre-assembled and pre-wired solar module blocks, foldable and packed vertically. Customizable from 25 to 250 kWp. Enhanced land ratio per kWp." data-tags="Solar,Foldable,Green Energy,Innovation">
+                    </div>
+                    <div class="exp-tags">
+                        <span>Solar Energy</span><span>B2B Sales</span><span>Pipeline</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="section-container">
+            <div class="section-label">
+                <span class="label-number">03</span>
+                <span class="label-text">Projects</span>
+                <span class="label-line"></span>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card reveal-up gradient-border" data-color="orange">
+                    <div class="project-number">01</div>
+                    <h3>Meshly SaaS</h3>
+                    <p>SaaS platform for project managers — built during SKEMA Master's program. Streamlining PM workflows with modern tools.</p>
+                    <div class="exp-gallery">
+                        <img src="img/meshly-1.webp" alt="Meshly Network Graph" data-project="Meshly — Network Graph" data-badge="SaaS Product" data-desc="Interactive graph visualization of your professional network. Filter contacts by role — Analyst, Data Scientist, Developer, Manager. Add connections, import friends, and explore relationship clusters in real-time." data-tags="SaaS,Graph,Network,Visualization">
+                        <img src="img/meshly-2.webp" alt="Meshly Projects Dashboard" data-project="Meshly — Projects Dashboard" data-badge="SaaS Product" data-desc="Project management hub with client-specific boards. Track projects like Cargiologue, Linvosges, Inovshop, and n8n integrations — each with auto-generated covers, metadata, and calendar sync." data-tags="Dashboard,Projects,CRM,Management">
+                        <img src="img/meshly-3.webp" alt="Meshly Interactions & AI" data-project="Meshly — Interactions & AI Assistant" data-badge="SaaS Product" data-desc="Smart interaction feed auto-organized by keywords from calendar events. Meetings are grouped into folders (IT, Marketing) with topics, timestamps, and duration. Built-in AI assistant for navigating contacts, meetings, and getting contextual recommendations." data-tags="AI,Calendar,Automation,Meetings">
+                    </div>
+                    <div class="project-tags">
+                        <span>SaaS</span><span>Project Management</span><span>SKEMA</span>
+                    </div>
+                    <div class="project-arrow">&rarr;</div>
+                </div>
+
+                <div class="project-card reveal-up gradient-border" data-color="white" data-lightbox-video="img/gptapbot-video.mp4" data-project="GPTapBot — AI Telegram Bot" data-badge="Product" data-desc="Unified access to Midjourney, ChatGPT, DALL-E, file converter and text-to-speech in one Telegram bot. First tap-to-ask model with gamified token earning system — simplified AI for everyone." data-tags="AI,Telegram,ChatGPT,Midjourney,DALL-E">
+                    <div class="project-number">02</div>
+                    <h3>GPTapBot</h3>
+                    <p>Unified access to Midjourney, ChatGPT, DALL-E, file converter & TTS in one Telegram bot. No complex registrations — simplified AI for everyone.</p>
+                    <div class="project-tags">
+                        <span>AI</span><span>Telegram</span><span>Product</span>
+                    </div>
+                    <div class="project-arrow">&rarr;</div>
+                </div>
+
+                <div class="project-card reveal-up gradient-border" data-color="orange" data-extra-video="img/tasty-video.mp4" data-extra-video-project="TastyAlmaty — Packaging & Delivery" data-extra-video-badge="Startup" data-extra-video-desc="Daily delivery of 700+ meals to darkstore sorting points across Almaty at 6 AM. Full logistics chain from production kitchen to customer — packaging, routing, and on-time distribution." data-extra-video-tags="Delivery,Logistics,Darkstore,Operations">
+                    <div class="project-number">03</div>
+                    <h3>TastyAlmaty</h3>
+                    <p>Co-founded healthy food delivery startup. Built B2B partnerships with coworking spaces, gyms & yoga studios across Almaty.</p>
+                    <div class="exp-gallery">
+                        <img src="img/tasty-4.webp" alt="TastyAlmaty meal storage" data-project="TastyAlmaty — Meal Storage" data-badge="Startup" data-desc="Ready-to-deliver healthy meals stored in commercial refrigerators. Daily batch production for distribution across Almaty's darkstores and delivery points." data-tags="Food Storage,Delivery,Operations,Almaty">
+                        <img src="img/tasty-5.webp" alt="TastyAlmaty kitchen" data-project="TastyAlmaty — Production Kitchen" data-badge="Startup" data-desc="Commercial kitchen for panini and meal prep production. Team preparing daily batches of healthy meals for delivery across Almaty." data-tags="Kitchen,Production,Panini,Meal Prep">
+                    </div>
+                    <div class="project-tags">
+                        <span>Startup</span><span>Food Tech</span><span>Growth</span>
+                    </div>
+                    <div class="project-arrow">&rarr;</div>
+                </div>
+
+                <div class="project-card reveal-up gradient-border" data-color="white">
+                    <div class="project-number">04</div>
+                    <h3>Heliofold Solar</h3>
+                    <p>Built and managed commercial pipeline for solar energy solutions. Prospecting, presentations & deal closing in the energy/tech sector.</p>
+                    <div class="exp-gallery">
+                        <img src="img/heliofold-4.webp" alt="Heliofold Factory Brașov" data-project="Heliofold — Factory in Brașov, Romania" data-badge="Heliofold Solar" data-desc="Solar panel assembly and production facility in Brașov, Romania. On-site manufacturing of foldable solar module blocks with quality control and testing before deployment across Europe." data-tags="Factory,Manufacturing,Romania,Solar Panels">
+                    </div>
+                    <div class="project-tags">
+                        <span>Solar Energy</span><span>B2B</span><span>Sales</span>
+                    </div>
+                    <div class="project-arrow">&rarr;</div>
+                </div>
+
+                <div class="project-card reveal-up gradient-border" data-color="orange">
+                    <div class="project-number">05</div>
+                    <h3>Ask your GIT — AI for any repo</h3>
+                    <p>Chrome extension that adds an "Ask your GIT" button to every GitHub repo. Ask AI about any project, get instant summaries, chat about the code, and install with one click using Claude Code, Cursor, or Codex.</p>
+                    <div class="exp-gallery">
+                        <img src="img/smile-1.webp" alt="Ask your GIT dropdown menu" data-project="Ask your GIT — Install Button" data-badge="Chrome Extension" data-desc="One-click 'Ask your GIT' button injected next to GitHub's Code button. Choose between Claude Code, Cursor, Codex, or add custom tools. Shows repo trust info: stars, license, last commit." data-tags="Chrome Extension,GitHub,Claude Code,Cursor,Codex">
+                        <img class="gallery-hidden" src="img/smile-2.webp" alt="Ask your GIT AI Chat" data-project="Ask your GIT — AI Repo Chat" data-badge="Chrome Extension" data-desc="Ask AI anything about a repo without reading the code. Three model tiers: Haiku (free &amp; fast), Sonnet (deep analysis), Opus (maximum intelligence). Summaries cached for 24h." data-tags="AI Chat,Haiku,Sonnet,Opus,Claude API">
+                        <img src="img/smile-3.webp" alt="Ask your GIT Settings" data-project="Ask your GIT — Settings Panel" data-badge="Chrome Extension" data-desc="Extension settings: choose terminal app (auto-detect), configure Claude API key for AI-powered summaries, and launch Ask your GIT with one click." data-tags="Settings,Terminal,API Key,Configuration">
+                        <img class="gallery-hidden" src="img/smile-4.webp" alt="Ask your GIT Custom Tools" data-project="Ask your GIT — Custom Tool Providers" data-badge="Chrome Extension" data-desc="Add any AI coding tool as a custom provider: Windsurf, Antigravity, JetBrains AI, Gemini, Copilot, OpenCode, Kiro, Zed, Aider, Amp — or define your own with URL/command placeholders." data-tags="Custom Tools,IDE Integration,Extensibility,Developer Tools">
+                    </div>
+                    <div class="project-tags">
+                        <span>Chrome Extension</span><span>AI</span><span>Open Source</span><span>Developer Tools</span>
+                    </div>
+                    <div class="project-arrow">&rarr;</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="section-container">
+            <div class="section-label">
+                <span class="label-number">04</span>
+                <span class="label-text">Services</span>
+                <span class="label-line"></span>
+            </div>
+            <article class="service-product reveal-up" aria-labelledby="intro-call-title">
+                <div class="service-product-photo">
+                    <img src="img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
+                </div>
+                <div class="service-product-body">
+                    <span class="service-product-kicker">1 EUR product call</span>
+                    <h3 id="intro-call-title">30-Minute Product Consultation</h3>
+                    <p>A focused 30-minute consultation to discuss your product, understand your current goals, identify key challenges and decide the best next step.</p>
+                    <ul class="service-product-list" aria-label="30-Minute Product Consultation includes">
+                        <li>30-minute video consultation</li>
+                        <li>Product goals and challenge review</li>
+                        <li>AI, automation or workflow next step</li>
+                        <li>Post-payment booking link</li>
+                    </ul>
+                    <div class="service-product-actions">
+                        <a class="service-product-button primary" href="https://buy.stripe.com/dRm5kE9Lyfz01Cu9ni9Zm01" target="_blank" rel="noopener noreferrer">Book 1 EUR call</a>
+                        <a class="service-product-button" href="/intro-call/">View details</a>
+                    </div>
+                </div>
+                <div class="service-product-price">
+                    <span>30 min</span>
+                    <strong>1 EUR</strong>
+                </div>
+            </article>
+            <article class="service-product reveal-up" aria-labelledby="pos-consulting-title">
+                <div class="service-product-photo">
+                    <img src="img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
+                </div>
+                <div class="service-product-body">
+                    <span class="service-product-kicker">Featured paid service</span>
+                    <h3 id="pos-consulting-title">POS Consulting</h3>
+                    <p>Personal Operational System consulting for organizing context, projects, decisions, memory and AI-agent workflows into a practical operating layer.</p>
+                    <ul class="service-product-list" aria-label="POS Consulting includes">
+                        <li>Context and workflow audit</li>
+                        <li>MCP-based context collection structure</li>
+                        <li>Project, task, memory and decision framework</li>
+                        <li>Call scheduling after payment</li>
+                    </ul>
+                    <div class="service-product-actions">
+                        <a class="service-product-button primary" href="https://buy.stripe.com/eVqdRag9WgD41Cu5729Zm00" target="_blank" rel="noopener noreferrer">Book POS Session</a>
+                        <a class="service-product-button" href="/pos-consulting/">See what's included</a>
+                    </div>
+                </div>
+                <div class="service-product-price">
+                    <span>One-time</span>
+                    <strong>150 EUR</strong>
+                </div>
+            </article>
+            <div class="services-list">
+                <div class="service-item reveal-up">
+                    <div class="service-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Project Management</h3>
+                        <p>End-to-end project management using Agile/Scrum methodologies. From planning to delivery, with Jira, Asana, and Notion.</p>
+                    </div>
+                    <span class="service-number">01</span>
+                </div>
+
+                <div class="service-item reveal-up">
+                    <div class="service-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>AI & Automation</h3>
+                        <p>Workflow automation with n8n, AI chatbots, and low-code solutions. Optimize your operations with cutting-edge tools.</p>
+                    </div>
+                    <span class="service-number">02</span>
+                </div>
+
+                <div class="service-item reveal-up">
+                    <div class="service-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Business Development</h3>
+                        <p>Market analysis, B2B prospecting, partnership building, and commercial strategy across international markets.</p>
+                    </div>
+                    <span class="service-number">03</span>
+                </div>
+
+                <div class="service-item reveal-up">
+                    <div class="service-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Digital Solutions</h3>
+                        <p>Digital signage, website development coordination, and Raspberry Pi configurations for hardware-software integration.</p>
+                    </div>
+                    <span class="service-number">04</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="section-container">
+            <div class="section-label">
+                <span class="label-number">05</span>
+                <span class="label-text">Contact</span>
+                <span class="label-line"></span>
+            </div>
+            <div class="contact-content">
+                <h2 class="contact-title char-reveal">Let's work<br><span class="text-orange">together.</span></h2>
+                <div class="contact-location reveal-up">
+                    <span>Based in</span>
+                    <span class="text-orange">Paris, France</span>
+                </div>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/maxime-grachev-management-paris/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="https://www.instagram.com/dvizh_max/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                    <a href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0 12 12 0 0011.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+                    <a href="mailto:maximegrachev@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-prev" id="lightboxPrev">&#8249;</button>
+        <button class="lightbox-next" id="lightboxNext">&#8250;</button>
+        <div class="lightbox-content">
+            <div class="lightbox-image">
+                <img id="lightboxImg" src="" alt="">
+                <video id="lightboxVideo" controls playsinline style="display:none"></video>
+            </div>
+            <div class="lightbox-info">
+                <span class="lightbox-badge" id="lightboxBadge"></span>
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDesc"></p>
+                <div class="lightbox-tags" id="lightboxTags"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span>&copy; 2026 Maxim Grachev</span>
+            <a href="#" class="footer-legal" onclick="document.getElementById('legalModal').classList.add('active');return false;">Mentions légales</a>
+        </div>
+    </footer>
+
+    <!-- RGPD / Mentions légales Modal -->
+    <div class="legal-modal" id="legalModal">
+        <div class="legal-modal-content">
+            <button class="legal-close" onclick="document.getElementById('legalModal').classList.remove('active')">&times;</button>
+            <h2 id="mentions-legales">Mentions légales</h2>
+
+            <h3>Éditeur du site</h3>
+            <p>Maxim Grachev<br>
+            Site personnel — portfolio<br>
+            Contact : <a href="mailto:maximegrachev@gmail.com">maximegrachev@gmail.com</a></p>
+
+            <h3>Hébergement</h3>
+            <p>GitHub Pages — GitHub, Inc.<br>
+            88 Colin P Kelly Jr St, San Francisco, CA 94107, USA<br>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a></p>
+
+            <h3>Propriété intellectuelle</h3>
+            <p>L'ensemble du contenu de ce site (textes, images, vidéos, logos) est la propriété de Maxim Grachev, sauf mention contraire. Toute reproduction est interdite sans autorisation préalable.</p>
+
+            <h3>Données personnelles & RGPD</h3>
+            <p>Dernière mise à jour : 7 juillet 2026.</p>
+            <p>Ce site est un portfolio personnel. Il peut contenir des liens de contact et une page de paiement externe pour une consultation AI. Le site ne demande pas la création d'un compte et n'envoie pas d'adresse e-mail, de message ou de contenu personnel à Google Analytics. Les données éventuellement traitées servent uniquement à mesurer l'audience, comprendre les sources de trafic, améliorer les contenus, assurer la performance du site et permettre le traitement volontaire d'une demande ou d'un paiement.</p>
+
+            <h3>Paiement en ligne</h3>
+            <p>Le paiement d'une consultation peut etre realise via Stripe Checkout, sur une page securisee hebergee par Stripe. Ce site ne collecte pas et ne stocke pas les coordonnees bancaires. Stripe peut collecter les informations necessaires au paiement, au recu et, si active dans Stripe, a la facturation.</p>
+
+            <h3>Outils de mesure d'audience</h3>
+            <p>Cloudflare Web Analytics est utilisé pour obtenir des statistiques agrégées de consultation et de performance. Google Analytics 4 est utilisé uniquement si vous donnez votre consentement explicite via le bandeau de préférences analytics.</p>
+            <p>Lorsque Google Analytics 4 est accepté, les événements suivis sont limités à des interactions non sensibles : pages vues, profondeur de défilement, sections consultées, clics de contact et clics sortants. Les paramètres transmis sont volontairement limités afin d'éviter l'envoi de données directement identifiantes.</p>
+
+            <h3>Cookies et traceurs</h3>
+            <p>Google Analytics 4 n'est pas chargé tant que vous n'avez pas accepté les traceurs analytics. Vous pouvez accepter, refuser ou retirer votre consentement à tout moment avec le bouton ci-dessous ou le bouton « Confidentialité » affiché sur le site.</p>
+            <button class="analytics-preferences-button" type="button" data-analytics-preferences>Gérer ou retirer le consentement analytics</button>
+
+            <h3>Durée de conservation et droits</h3>
+            <p>Les données analytics sont conservées selon les paramètres configurés dans les outils de mesure d'audience, avec une configuration minimale recommandée pour ce site. Conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679), vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données. Pour toute demande : <a href="mailto:maximegrachev@gmail.com">maximegrachev@gmail.com</a>. Vous pouvez également contacter la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>.</p>
+
+            <h3>Responsabilité</h3>
+            <p>L'éditeur ne saurait être tenu responsable des erreurs ou de l'indisponibilité du site. Les liens vers des sites tiers sont fournis à titre informatif.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+    <script src="script.js?v=20260320c"></script>
+    <script src="analytics.js?v=20260707d"></script>
+</body>
+</html>

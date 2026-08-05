@@ -1,0 +1,2 @@
+window.AI_CONSULTATION_PAYMENT_LINK = "";
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule Your Product Consultation | Maxim Grachev</title>
+  <meta name="description" content="Schedule a 30-minute product consultation with Maxim Grachev after checkout.">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com https://assets.calendly.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com https://assets.calendly.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://assets.calendly.com https://*.calendly.com; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://calendly.com https://*.calendly.com; frame-src https://calendly.com https://*.calendly.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #111111;
+      --line: rgba(255, 255, 255, 0.12);
+      --muted: rgba(255, 255, 255, 0.64);
+      --text: #f7f3ed;
+      --orange: #ff6b2b;
+      --green: #9ee493;
+      --font-body: 'Inter', sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(158, 228, 147, 0.12), rgba(255, 107, 43, 0.12)),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(680px, 100%);
+      padding: clamp(28px, 6vw, 54px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+        var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(158, 228, 147, 0.15);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 22px;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 0.98;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    a {
+      min-height: 50px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 107, 43, 0.6);
+    }
+
+    a.primary {
+      background: var(--orange);
+      color: #111111;
+      border-color: var(--orange);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">&#10003;</div>
+    <h1>Choose a time</h1>
+    <p>Thanks for booking the 30-minute product consultation. The scheduler should open automatically; if it does not, use the button below.</p>
+    <div class="actions">
+      <a class="primary" href="https://calendly.com/thegreatgatsby456/30min" data-calendly-open>Schedule the call</a>
+      <a href="mailto:maximegrachev@gmail.com?subject=30-minute%20product%20consultation%20scheduling">Email Maxim</a>
+      <a href="/">Back to portfolio</a>
+    </div>
+  </main>
+  <script src="https://assets.calendly.com/assets/external/widget.js"></script>
+  <script>
+    (function () {
+      var calendlyUrl = "https://calendly.com/thegreatgatsby456/30min";
+
+      function openCalendly(event) {
+        if (event) {
+          event.preventDefault();
+        }
+
+        if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+          window.Calendly.initPopupWidget({ url: calendlyUrl });
+        } else if (event) {
+          window.location.href = calendlyUrl;
+        }
+      }
+
+      var calendlyLink = document.querySelector("[data-calendly-open]");
+      if (calendlyLink) {
+        calendlyLink.addEventListener("click", openCalendly);
+      }
+
+      window.addEventListener("load", function () {
+        window.setTimeout(openCalendly, 500);
+      });
+    })();
+  </script>
+</body>
+</html>

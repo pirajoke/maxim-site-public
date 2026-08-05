@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Consulting Receipt | Maxim Grachev</title>
+  <meta name="description" content="POS Consulting post-payment receipt page with invoice and booking links.">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://consulting-api.meshly.fr https://*.onrender.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #121212;
+      --line: rgba(255, 255, 255, 0.13);
+      --muted: rgba(255, 255, 255, 0.62);
+      --text: #f7f3ed;
+      --orange: #ff6b2b;
+      --green: #9ee493;
+      --cyan: #7dd3fc;
+      --font-body: 'Inter', sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 107, 43, 0.2), transparent 32%),
+        linear-gradient(135deg, rgba(125, 211, 252, 0.09), rgba(158, 228, 147, 0.08)),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .nav {
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    main {
+      padding: 44px 0 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(330px, 0.72fr);
+      align-items: center;
+      gap: 34px;
+    }
+
+    .copy {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(158, 228, 147, 0.7);
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-family: var(--font-heading);
+      font-size: clamp(46px, 7.4vw, 92px);
+      line-height: 0.94;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .summary {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: clamp(18px, 2vw, 23px);
+    }
+
+    .actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 52px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font: 700 13px var(--font-body);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 107, 43, 0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .button.primary {
+      border-color: var(--orange);
+      background: var(--orange);
+      color: #111111;
+    }
+
+    .button.is-disabled,
+    .button.is-disabled:hover {
+      cursor: not-allowed;
+      transform: none;
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .receipt-shell {
+      perspective: 1400px;
+    }
+
+    .receipt {
+      position: relative;
+      padding: 34px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+        var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      box-shadow: 0 34px 110px rgba(0, 0, 0, 0.42);
+      transform-origin: top center;
+      animation: receipt-drop 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .receipt::before,
+    .receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(255, 255, 255, 0.18) 12px 16px);
+      opacity: 0.42;
+    }
+
+    .receipt::before {
+      top: 0;
+    }
+
+    .receipt::after {
+      bottom: 0;
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+
+    .receipt-title {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .receipt-lines {
+      margin-top: 26px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: line-in 420ms ease both;
+      animation-delay: var(--delay);
+    }
+
+    .receipt-line strong {
+      color: var(--text);
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .receipt-total {
+      margin-top: 28px;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-heading);
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .receipt-total strong {
+      color: var(--orange);
+      font-size: 40px;
+      line-height: 1;
+    }
+
+    .fine-print {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 12px;
+    }
+
+    @keyframes receipt-drop {
+      from {
+        opacity: 0;
+        transform: rotateX(-28deg) translateY(-28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: rotateX(0) translateY(0);
+      }
+    }
+
+    @keyframes line-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(100% - 28px, 680px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links,
+      .actions {
+        flex-wrap: wrap;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        padding-top: 20px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .receipt-total {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="Receipt navigation">
+      <a class="brand" href="/">Maxim Grachev</a>
+      <div class="nav-links">
+        <a href="/">Portfolio</a>
+        <a href="/pos-consulting/">POS Consulting</a>
+        <a href="mailto:maximegrachev@gmail.com" data-support-link>Email</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="copy" aria-labelledby="receipt-title">
+        <span class="eyebrow" data-receipt-status>Awaiting backend verification</span>
+        <h1 id="receipt-title">Receipt is ready</h1>
+        <p class="summary" data-receipt-summary>Stripe records the payment immediately. Backend verification will unlock the invoice link.</p>
+        <div class="actions">
+          <a class="button primary" href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer" data-schedule-link>Book the call</a>
+          <a class="button is-disabled" aria-disabled="true" data-invoice-link>Invoice PDF after verification</a>
+          <a class="button" href="mailto:maximegrachev@gmail.com?subject=POS%20Consulting%20receipt" data-support-link>Email Maxim</a>
+        </div>
+      </section>
+
+      <aside class="receipt-shell" aria-label="Payment receipt">
+        <div class="receipt">
+          <div class="receipt-top">
+            <div>
+              <div class="receipt-title">POS Consulting</div>
+              <p class="fine-print">GRACHEV STUDIO AI</p>
+            </div>
+            <span class="status" data-receipt-status>Pending</span>
+          </div>
+
+          <div class="receipt-lines">
+            <div class="receipt-line" data-receipt-line>
+              <span>Stripe session</span>
+              <strong data-session-id>Not passed</strong>
+            </div>
+            <div class="receipt-line" data-receipt-line>
+              <span>Customer email</span>
+              <strong data-customer-email>Stored by Stripe</strong>
+            </div>
+            <div class="receipt-line" data-receipt-line>
+              <span>Service</span>
+              <strong>One-time POS Consulting</strong>
+            </div>
+            <div class="receipt-line" data-receipt-line>
+              <span>Next step</span>
+              <strong>Book the call</strong>
+            </div>
+          </div>
+
+          <div class="receipt-total">
+            <span>Total paid</span>
+            <strong data-receipt-amount>150 EUR</strong>
+          </div>
+
+          <p class="fine-print">For micro-entreprise accounting, declare the gross amount paid by the client. Stripe fees are payment processing costs, not a reduction of the sale amount.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="config.js?v=20260709a"></script>
+  <script src="receipt.js?v=20260709a"></script>
+</body>
+</html>

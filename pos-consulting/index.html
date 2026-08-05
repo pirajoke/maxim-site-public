@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Consulting - 150 EUR | Maxim Grachev</title>
+  <meta name="description" content="Book POS Consulting with Maxim Grachev: a one-time Personal Operational System session for context, projects, decisions, AI workflows and next actions.">
+  <meta name="author" content="Maxim Grachev">
+  <link rel="canonical" href="https://maximgrachev.meshly.fr/pos-consulting/">
+  <meta property="og:title" content="POS Consulting - 150 EUR">
+  <meta property="og:description" content="A Personal Operational System consulting session to organize context, projects, decisions and AI-agent workflows. Secure payment via Stripe.">
+  <meta property="og:image" content="https://maximgrachev.meshly.fr/img/pos-consulting-workflow.png">
+  <meta property="og:url" content="https://maximgrachev.meshly.fr/pos-consulting/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://buy.stripe.com https://checkout.stripe.com; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #111111;
+      --panel-2: #171717;
+      --line: rgba(255, 255, 255, 0.12);
+      --muted: rgba(255, 255, 255, 0.62);
+      --text: #f7f3ed;
+      --orange: #ff6b2b;
+      --cyan: #7dd3fc;
+      --green: #9ee493;
+      --font-body: 'Inter', sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(120deg, rgba(255, 107, 43, 0.1), rgba(125, 211, 252, 0.08) 45%, rgba(158, 228, 147, 0.08)),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links a {
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.72fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .offer {
+      padding: 54px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(158, 228, 147, 0.7);
+    }
+
+    h1 {
+      max-width: 820px;
+      font-family: var(--font-heading);
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: 0.92;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 660px;
+      margin-top: 26px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: clamp(18px, 2.2vw, 24px);
+    }
+
+    .price-row {
+      margin-top: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .price {
+      font-family: var(--font-heading);
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--orange);
+    }
+
+    .price-note {
+      max-width: 300px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      min-height: 54px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font: 700 13px var(--font-body);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .button.primary {
+      border-color: rgba(255, 107, 43, 0.55);
+      background: var(--orange);
+      color: #111111;
+    }
+
+    .button.primary:disabled {
+      cursor: not-allowed;
+      transform: none;
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .status {
+      width: 100%;
+      max-width: 590px;
+      min-height: 22px;
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 13px;
+    }
+
+    .panel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+        var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .panel-photo {
+      height: auto;
+      aspect-ratio: 1074 / 352;
+      position: relative;
+      background: #151515;
+    }
+
+    .panel-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      filter: saturate(0.98) contrast(1.02);
+    }
+
+    .panel-body {
+      padding: 28px;
+    }
+
+    .panel h2 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .includes,
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .include,
+    .step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+    }
+
+    .mark {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(125, 211, 252, 0.14);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 26px 0;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .fine-print {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 12px;
+    }
+
+    footer {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .nav,
+      footer {
+        width: min(100% - 28px, 680px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      main {
+        width: min(100% - 28px, 680px);
+        grid-template-columns: 1fr;
+        padding-top: 18px;
+      }
+
+      .offer {
+        padding: 30px 0 8px;
+      }
+
+      .lead {
+        font-size: 18px;
+      }
+
+      .price-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="POS consulting navigation">
+      <a class="brand" href="/">Maxim Grachev</a>
+      <div class="nav-links">
+        <a href="/">Portfolio</a>
+        <a href="mailto:maximegrachev@gmail.com">Email</a>
+        <a href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="offer" aria-labelledby="consultation-title">
+        <span class="eyebrow">One-time consulting session</span>
+        <h1 id="consultation-title">POS Consulting</h1>
+        <p class="lead">A practical Personal Operational System session to organize your working context, projects, decisions, memory and AI-agent workflows.</p>
+
+        <div class="price-row" aria-label="Consultation price">
+          <div class="price">150 EUR</div>
+          <p class="price-note">One paid session. After payment, the receipt page opens with invoice and booking options.</p>
+        </div>
+
+        <div class="actions">
+          <button class="button primary" type="button" data-stripe-payment>Book POS Session</button>
+          <a class="button" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Ask before booking</a>
+          <a class="button" href="mailto:maximegrachev@gmail.com?subject=POS%20Consulting%20-%20150%20EUR">Email Maxim</a>
+          <p class="status" data-payment-status>Payment opens in a separate tab. Card details are handled by Stripe, not by this website.</p>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="What is included">
+        <div class="panel-photo">
+          <img src="../img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
+        </div>
+        <div class="panel-body">
+          <h2>What the client gets</h2>
+          <div class="includes">
+            <div class="include"><span class="mark">1</span><span>Context and workflow audit across notes, tools, projects and recurring decisions.</span></div>
+            <div class="include"><span class="mark">2</span><span>Personal Operational System map for tasks, memory, projects and follow-through.</span></div>
+            <div class="include"><span class="mark">3</span><span>MCP-based context collection structure for future AI-agent workflows.</span></div>
+            <div class="include"><span class="mark">4</span><span>Clear next actions and automation recommendations after the session.</span></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h2>How it works</h2>
+          <div class="steps">
+            <div class="step"><span class="mark">A</span><span>Pay through Stripe checkout.</span></div>
+            <div class="step"><span class="mark">B</span><span>Use the post-payment booking link to choose a call slot.</span></div>
+            <div class="step"><span class="mark">C</span><span>Receive the call confirmation and prepare the systems you want to organize.</span></div>
+          </div>
+
+          <p class="fine-print">For company billing, include invoice details during checkout or send them after payment by email. Stripe handles the payment and receipt securely.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Maxim Grachev</span>
+      <span>Payment processing is provided by Stripe Checkout. Scheduling is handled after payment.</span>
+    </footer>
+  </div>
+
+  <script src="payment-config.js?v=20260708a"></script>
+  <script src="payment.js?v=20260708a"></script>
+</body>
+</html>

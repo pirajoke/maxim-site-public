@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GRACHEV AI STUDIO — practical AI systems and prototype sprints</title>
+  <meta name="description" content="GRACHEV AI STUDIO sells practical AI systems for communication, presentation and personal productivity: AI call-agent sprints, 3D product pages and Personal AI OS audits.">
+  <meta name="author" content="Maxim Grachev">
+  <link rel="canonical" href="https://maximgrachev.meshly.fr/ai-studio/">
+  <meta property="og:title" content="GRACHEV AI STUDIO">
+  <meta property="og:description" content="AI call-agent sprints, 3D product pages and Personal AI OS audits by Maxim Grachev.">
+  <meta property="og:image" content="https://maximgrachev.meshly.fr/photo.png">
+  <meta property="og:url" content="https://maximgrachev.meshly.fr/ai-studio/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "GRACHEV AI STUDIO",
+    "url": "https://maximgrachev.meshly.fr/ai-studio/",
+    "description": "Practical AI systems and prototype sprints for communication, presentation and personal productivity by Maxim Grachev.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Maxim Grachev",
+      "url": "https://maximgrachev.meshly.fr/"
+    },
+    "about": {
+      "@type": "ProfessionalService",
+      "name": "GRACHEV AI STUDIO",
+      "url": "https://maximgrachev.meshly.fr/ai-studio/",
+      "founder": {
+        "@type": "Person",
+        "name": "Maxim Grachev",
+        "url": "https://maximgrachev.meshly.fr/"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "France"
+      },
+      "serviceType": [
+        "AI call-agent sprint",
+        "3D product page sprint",
+        "Personal AI OS audit"
+      ]
+    }
+  }
+  </script>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #161616;
+      --muted: #5f625f;
+      --paper: #fffaf0;
+      --paper-cool: #eff6ff;
+      --paper-green: #edf8ed;
+      --paper-rose: #fff1ef;
+      --paper-final: #f8f4e7;
+      --blue: #1463ff;
+      --red: #d64b35;
+      --green: #16833f;
+      --yellow: #f1c232;
+      --edge: rgba(22, 22, 22, 0.16);
+      --shadow: 0 28px 80px rgba(16, 24, 40, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        #101114;
+      background-size: 34px 34px;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+      touch-action: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      perspective: 1600px;
+      user-select: none;
+    }
+
+    .site-mark {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: max(18px, env(safe-area-inset-left));
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f8f4e7;
+      pointer-events: none;
+    }
+
+    .site-mark__sig {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(248, 244, 231, 0.38);
+      background: rgba(248, 244, 231, 0.08);
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .site-mark strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.12em;
+    }
+
+    .site-mark span {
+      display: block;
+      margin-top: 5px;
+      color: rgba(248, 244, 231, 0.68);
+      font-size: 12px;
+    }
+
+    .controls {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress {
+      display: flex;
+      gap: 7px;
+      padding: 10px 12px;
+      border: 1px solid rgba(248, 244, 231, 0.25);
+      background: rgba(15, 16, 19, 0.82);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(248, 244, 231, 0.34);
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .dot[aria-current="true"] {
+      background: var(--yellow);
+    }
+
+    .icon-button {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(248, 244, 231, 0.25);
+      background: rgba(15, 16, 19, 0.58);
+      color: #f8f4e7;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .icon-button:hover {
+      border-color: rgba(248, 244, 231, 0.55);
+    }
+
+    .hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 70;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      border: 1px solid rgba(248, 244, 231, 0.25);
+      background: rgba(15, 16, 19, 0.58);
+      color: rgba(248, 244, 231, 0.82);
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .hint__mark {
+      width: 18px;
+      height: 18px;
+      border-right: 2px solid var(--yellow);
+      border-bottom: 2px solid var(--yellow);
+      transform: rotate(-45deg);
+    }
+
+    .sheet {
+      position: absolute;
+      inset: clamp(12px, 2.2vw, 28px);
+      z-index: var(--z);
+      min-height: 0;
+      cursor: grab;
+      transform-origin: center;
+      transition: transform 180ms ease, opacity 180ms ease;
+      will-change: transform;
+      contain: layout paint style;
+    }
+
+    .sheet:active {
+      cursor: grabbing;
+    }
+
+    .sheet[data-final="true"] {
+      cursor: default;
+    }
+
+    .sheet.is-below {
+      opacity: 0.92;
+      transform: translateY(18px) scale(0.982);
+    }
+
+    .sheet.is-hidden {
+      display: none;
+    }
+
+    .sheet.is-locked {
+      animation: locked-bump 360ms ease;
+    }
+
+    .sheet.is-torn {
+      pointer-events: none;
+    }
+
+    .page-whole,
+    .tear-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      background: var(--page-bg, var(--paper));
+      box-shadow: var(--shadow);
+      transform-origin: center;
+      contain: layout paint;
+    }
+
+    .page-whole {
+      transition: opacity 80ms linear;
+    }
+
+    .tear-layer {
+      display: none;
+      pointer-events: none;
+      transform-style: flat;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .sheet.is-torn .page-whole {
+      opacity: 0;
+    }
+
+    .sheet.is-tearing .tear-layer,
+    .sheet.is-torn .tear-layer {
+      display: block;
+    }
+
+    .tear-fragment {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: 1;
+      background: var(--page-bg, var(--paper));
+      transform: translate3d(0, 0, 0);
+      transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      contain: paint;
+    }
+
+    .tear-fragment[data-role="main"] {
+      z-index: 1;
+    }
+
+    .tear-fragment[data-role="scrap"] {
+      z-index: 2;
+    }
+
+    .tear-fragment .page-content {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tear-fragment::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: var(--cloth-opacity, 0);
+      background:
+        repeating-linear-gradient(90deg, rgba(22, 22, 22, 0.08) 0 1px, transparent 1px 7px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 9px);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .tear-fragment[data-role="main"]::before {
+      opacity: var(--cloth-opacity-main, 0);
+    }
+
+    .tear-fragment::after {
+      content: "";
+      position: absolute;
+      top: var(--fiber-top, 0%);
+      bottom: calc(100% - var(--fiber-bottom, 100%));
+      width: clamp(4px, 0.58vw, 10px);
+      opacity: var(--fiber-opacity, 0);
+      background:
+        linear-gradient(180deg, rgba(22, 22, 22, 0.2), rgba(22, 22, 22, 0.04)),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(90deg, rgba(22, 22, 22, 0.12) 0 1px, transparent 1px 5px);
+      pointer-events: none;
+    }
+
+    .tear-fragment[data-side="left"]::after {
+      left: var(--fiber-x, 50%);
+      transform: translateX(-35%);
+    }
+
+    .tear-fragment[data-side="right"]::after {
+      left: var(--fiber-x, 50%);
+      transform: translateX(-65%);
+    }
+
+    .page-content {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr);
+      gap: clamp(22px, 4vw, 64px);
+      align-items: center;
+      padding: clamp(58px, 8vw, 112px) clamp(24px, 6vw, 92px);
+      background:
+        linear-gradient(rgba(22, 22, 22, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 22, 22, 0.035) 1px, transparent 1px),
+        var(--page-bg, var(--paper));
+      background-size: 26px 26px;
+    }
+
+    .page-content::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(22, 22, 22, 0.05) 0.8px, transparent 0.9px),
+        linear-gradient(110deg, transparent 0 42%, rgba(255, 255, 255, 0.24) 45% 50%, transparent 53% 100%);
+      background-size: 12px 12px, 100% 100%;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .page-kicker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: clamp(12px, 1.1vw, 14px);
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .page-kicker::before {
+      content: "";
+      width: 36px;
+      height: 3px;
+      background: var(--accent, var(--blue));
+    }
+
+    h1,
+    h2 {
+      position: relative;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Arial Black", Impact, ui-sans-serif, system-ui, sans-serif;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 11ch;
+      font-size: clamp(50px, 8vw, 104px);
+    }
+
+    h2 {
+      max-width: 13ch;
+      font-size: clamp(42px, 8vw, 118px);
+    }
+
+    .lead {
+      position: relative;
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: #292b2d;
+      font-size: clamp(18px, 2.1vw, 28px);
+      line-height: 1.18;
+      font-weight: 650;
+    }
+
+    .copy {
+      position: relative;
+      max-width: 640px;
+      margin: 16px 0 0;
+      color: #3f4243;
+      font-size: clamp(15px, 1.35vw, 19px);
+      line-height: 1.55;
+    }
+
+    .visual {
+      position: relative;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      min-height: 50vh;
+    }
+
+    .photo-block,
+    .screenshot-stack,
+    .process-board,
+    .offer-receipt,
+    .final-panel {
+      position: relative;
+      border: 1px solid rgba(22, 22, 22, 0.18);
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: 12px 12px 0 rgba(22, 22, 22, 0.1);
+    }
+
+    .photo-block {
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      max-height: 640px;
+    }
+
+    .photo-block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-block::after {
+      content: "MAXIM GRACHEV";
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: var(--yellow);
+      color: #161616;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .tags {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      border: 1px solid rgba(22, 22, 22, 0.2);
+      background: rgba(255, 255, 255, 0.48);
+      padding: 8px 10px;
+      color: #242424;
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .screenshot-stack {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      transform: rotate(2deg);
+      background: #fff;
+    }
+
+    .shot-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .shot {
+      position: relative;
+      overflow: hidden;
+      min-height: 156px;
+      border: 1px solid rgba(22, 22, 22, 0.16);
+      background: #d7dde4;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      min-height: 156px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot span {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(248, 244, 231, 0.92);
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .process-board {
+      display: grid;
+      gap: 10px;
+      padding: clamp(14px, 2vw, 24px);
+      background: #fdfdf9;
+      transform: rotate(-1.6deg);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: start;
+      border: 1px solid rgba(22, 22, 22, 0.14);
+      background: rgba(239, 246, 255, 0.72);
+      padding: 14px;
+    }
+
+    .step:nth-child(2) {
+      background: rgba(237, 248, 237, 0.78);
+    }
+
+    .step:nth-child(3) {
+      background: rgba(255, 241, 239, 0.82);
+    }
+
+    .step:nth-child(4) {
+      background: rgba(255, 246, 196, 0.75);
+    }
+
+    .step strong {
+      display: grid;
+      height: 46px;
+      place-items: center;
+      background: #161616;
+      color: #fffaf0;
+      font-size: 18px;
+    }
+
+    .step h3 {
+      margin: 0 0 5px;
+      font-size: clamp(16px, 1.6vw, 22px);
+      line-height: 1.1;
+    }
+
+    .step p {
+      margin: 0;
+      color: #494c4d;
+      font-size: clamp(13px, 1.2vw, 16px);
+      line-height: 1.38;
+    }
+
+    .offer-receipt {
+      padding: clamp(20px, 3vw, 36px);
+      background: #fffdf7;
+      font-family: "Courier New", ui-monospace, monospace;
+      transform: rotate(1.5deg);
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px dashed rgba(22, 22, 22, 0.24);
+      padding: 11px 0;
+      font-size: clamp(13px, 1.2vw, 17px);
+    }
+
+    .receipt-line strong {
+      color: var(--blue);
+    }
+
+    .receipt-title {
+      margin: 0 0 20px;
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(20px, 2.6vw, 34px);
+      line-height: 1.05;
+    }
+
+    .receipt-total {
+      margin-top: 20px;
+      border: 3px solid #161616;
+      padding: 14px;
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(20px, 2.5vw, 32px);
+    }
+
+    .final-content {
+      grid-template-columns: minmax(0, 0.92fr) minmax(340px, 1.08fr);
+      gap: clamp(24px, 4vw, 54px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+
+    .final-content h2 {
+      max-width: 12ch;
+      font-size: clamp(38px, 6.7vw, 92px);
+    }
+
+    .final-scroll {
+      position: relative;
+      max-height: calc(100vh - 170px);
+      overflow: auto;
+      padding-right: 6px;
+    }
+
+    .final-panel {
+      display: grid;
+      gap: 18px;
+      padding: clamp(18px, 2.6vw, 32px);
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: 10px 10px 0 rgba(22, 22, 22, 0.1);
+    }
+
+    .final-panel h3 {
+      margin: 0;
+      font-size: clamp(20px, 2.1vw, 30px);
+      line-height: 1.05;
+    }
+
+    .final-panel p {
+      margin: 0;
+      color: #343638;
+      font-size: clamp(14px, 1.2vw, 17px);
+      line-height: 1.5;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .link-card {
+      display: grid;
+      gap: 7px;
+      min-height: 86px;
+      border: 1px solid rgba(22, 22, 22, 0.16);
+      border-radius: 8px;
+      background: rgba(248, 244, 231, 0.7);
+      padding: 13px;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: #fffaf0;
+    }
+
+    .link-card strong {
+      font-size: 14px;
+      line-height: 1.1;
+    }
+
+    .link-card span {
+      color: #636664;
+      font-size: 12px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .lock-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      margin-top: 26px;
+      border: 2px solid #161616;
+      background: var(--yellow);
+      padding: 10px 12px;
+      color: #161616;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lock-badge::before {
+      content: "";
+      width: 13px;
+      height: 10px;
+      border: 2px solid #161616;
+      border-top-width: 6px;
+    }
+
+    .tear-meter {
+      position: fixed;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 72;
+      width: min(260px, calc(100vw - 36px));
+      height: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(248, 244, 231, 0.22);
+      background: rgba(248, 244, 231, 0.14);
+      pointer-events: none;
+    }
+
+    .tear-meter__fill {
+      width: 100%;
+      height: 100%;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 80ms linear;
+    }
+
+    @keyframes locked-bump {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-0.4deg); }
+      55% { transform: translateX(8px) rotate(0.4deg); }
+      100% { transform: translateX(0); }
+    }
+
+    @media (max-width: 900px) {
+      .sheet {
+        inset: 10px;
+      }
+
+      .page-content,
+      .final-content {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 22px;
+        overflow: auto;
+        padding: 74px 18px 88px;
+        touch-action: pan-y;
+      }
+
+      .page-content h1,
+      .page-content h2 {
+        max-width: 10ch;
+        font-size: clamp(42px, 15vw, 78px);
+      }
+
+      .lead {
+        font-size: clamp(17px, 5vw, 24px);
+      }
+
+      .copy {
+        font-size: 15px;
+      }
+
+      .visual {
+        min-height: auto;
+      }
+
+      .photo-block {
+        max-height: 42vh;
+      }
+
+      .shot {
+        min-height: 122px;
+      }
+
+      .shot img {
+        min-height: 122px;
+      }
+
+      .final-scroll {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .link-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-mark span,
+      .hint span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .controls {
+        gap: 8px;
+      }
+
+      .progress {
+        padding: 10px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+      }
+
+      .icon-button {
+        width: 40px;
+        height: 40px;
+      }
+
+      .shot-row {
+        grid-template-columns: 1fr;
+      }
+
+      .tags {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-mark" aria-hidden="true">
+    <div class="site-mark__sig">G</div>
+    <div>
+      <strong>GRACHEV AI STUDIO</strong>
+      <span>AI systems / demos / audits</span>
+    </div>
+  </div>
+
+  <div class="controls" aria-label="Navigation">
+    <div class="progress" id="progress"></div>
+    <button class="icon-button" id="resetButton" type="button" aria-label="Reset pages">↺</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <article class="sheet" data-page="0" style="--z: 50; --page-bg: var(--paper); --accent: var(--blue);">
+      <div class="page-whole">
+        <div class="page-content">
+          <main>
+            <p class="page-kicker">Practical AI systems</p>
+            <h1>GRACHEV AI STUDIO</h1>
+            <p class="lead">AI systems for communication, presentation and personal productivity. Built as fast prototypes that clients can test, understand and decide on.</p>
+            <p class="copy">I help founders, small teams and independent businesses turn unclear AI ideas into usable demos: a call agent for one workflow, a premium visual product page, or a personal operating system for working with AI.</p>
+            <div class="tags" aria-label="Core capabilities">
+              <span class="tag">AI call agents</span>
+              <span class="tag">3D product pages</span>
+              <span class="tag">Personal AI OS</span>
+              <span class="tag">Prototype sprints</span>
+              <span class="tag">Client demos</span>
+            </div>
+          </main>
+          <aside class="visual">
+            <div class="photo-block">
+              <img src="../photo.png" alt="Maxim Grachev">
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="tear-layer" aria-hidden="true"></div>
+    </article>
+
+    <article class="sheet" data-page="1" style="--z: 40; --page-bg: var(--paper-cool); --accent: var(--red);">
+      <div class="page-whole">
+        <div class="page-content">
+          <main>
+            <p class="page-kicker">Package 01</p>
+            <h2>AI Call Agent Sprint</h2>
+            <p class="lead">Validate one AI voice or call workflow before committing to a full implementation.</p>
+            <p class="copy">For teams that handle leads, callbacks, intake or follow-up manually. The sprint creates a call flow, agent script, test calls, lead fields, summaries and a clear implementation plan.</p>
+            <div class="tags" aria-label="AI call agent sprint details">
+              <span class="tag">1-2 weeks</span>
+              <span class="tag">from 900-1500 EUR</span>
+              <span class="tag">lead qualification</span>
+              <span class="tag">call summaries</span>
+              <span class="tag">proof: FastData</span>
+            </div>
+          </main>
+          <aside class="visual">
+            <div class="process-board">
+              <div class="step">
+                <strong>01</strong>
+                <div>
+                  <h3>Map the call</h3>
+                  <p>One concrete workflow: missed-call callback, intake, lead qualification or follow-up.</p>
+                </div>
+              </div>
+              <div class="step">
+                <strong>02</strong>
+                <div>
+                  <h3>Prototype the agent</h3>
+                  <p>Script, voice behavior, test calls and structured outputs.</p>
+                </div>
+              </div>
+              <div class="step">
+                <strong>03</strong>
+                <div>
+                  <h3>Decide rollout</h3>
+                  <p>CRM path, risks, compliance boundaries and production scope.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="tear-layer" aria-hidden="true"></div>
+    </article>
+
+    <article class="sheet" data-page="2" style="--z: 30; --page-bg: var(--paper-green); --accent: var(--green);">
+      <div class="page-whole">
+        <div class="page-content">
+          <main>
+            <p class="page-kicker">Package 02</p>
+            <h2>3D Product Page Sprint</h2>
+            <p class="lead">Turn a product, brand or offer into an interactive visual page that feels premium, memorable and pitch-ready.</p>
+            <p class="copy">For founders, creators, agencies and product teams whose offer looks too generic online. The result is a deployed visual prototype with art direction, copy blocks and an interactive WebGL, 3D, or motion-led section.</p>
+            <div class="tags" aria-label="3D product page sprint details">
+              <span class="tag">1-2 weeks</span>
+              <span class="tag">from 1200-2500 EUR</span>
+              <span class="tag">WebGL</span>
+              <span class="tag">landing demo</span>
+              <span class="tag">proof: tearable page</span>
+            </div>
+          </main>
+          <aside class="visual">
+            <div class="screenshot-stack" aria-label="Visual product page proof">
+              <div class="shot-row">
+                <div class="shot">
+                  <img src="../img/meshly-1.webp" alt="Meshly product network visual">
+                  <span>product system</span>
+                </div>
+                <div class="shot">
+                  <img src="../img/smile-1.webp" alt="Interactive product interface">
+                  <span>visual demo</span>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="shot">
+                  <img src="../img/fastdata-1.webp" alt="FastData product dashboard">
+                  <span>premium proof</span>
+                </div>
+                <div class="shot">
+                  <img src="../img/gptapbot-1.webp" alt="Bot product preview">
+                  <span>client link</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="tear-layer" aria-hidden="true"></div>
+    </article>
+
+    <article class="sheet" data-page="3" style="--z: 20; --page-bg: var(--paper-rose); --accent: var(--red);">
+      <div class="page-whole">
+        <div class="page-content">
+          <main>
+            <p class="page-kicker">Package 03</p>
+            <h2>Personal AI OS Audit</h2>
+            <p class="lead">Turn scattered work, notes, projects, files and AI conversations into a practical operating-system blueprint.</p>
+            <p class="copy">For founders, freelancers, consultants, students and small teams using AI heavily but losing context. The audit maps your current system and designs the structure, routines and workflows that make AI work reusable.</p>
+            <div class="tags" aria-label="Personal AI OS audit details">
+              <span class="tag">60-90 min audit</span>
+              <span class="tag">3-5 day blueprint</span>
+              <span class="tag">from 250 EUR</span>
+              <span class="tag">Obsidian / Notion / AI</span>
+              <span class="tag">proof: LUMUS OS</span>
+            </div>
+          </main>
+          <aside class="visual">
+            <div class="offer-receipt" aria-label="Example commercial offer receipt">
+              <p class="receipt-title">PERSONAL AI OS<br>AUDIT RECEIPT</p>
+              <div class="receipt-line"><span>Current-system audit</span><strong>included</strong></div>
+              <div class="receipt-line"><span>Project memory model</span><strong>included</strong></div>
+              <div class="receipt-line"><span>Weekly review flow</span><strong>included</strong></div>
+              <div class="receipt-line"><span>AI workflow map</span><strong>included</strong></div>
+              <div class="receipt-line"><span>First templates</span><strong>included</strong></div>
+              <div class="receipt-total">audit from 250 EUR</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="tear-layer" aria-hidden="true"></div>
+    </article>
+
+    <article class="sheet" data-page="4" data-final="true" style="--z: 10; --page-bg: var(--paper-final); --accent: var(--yellow);">
+      <div class="page-whole">
+        <div class="page-content final-content">
+          <main>
+            <p class="page-kicker">Final page</p>
+            <h2>This page cannot be torn</h2>
+            <p class="lead">Send me your workflow, product or current system. I will suggest the fastest prototype or audit path.</p>
+            <p class="copy">The public offer is simple: prototype sprints usually start from 900-2500 EUR depending on scope. Audits start from 250 EUR. Implementation projects are scoped after the first call, sprint or audit.</p>
+            <p class="copy">The goal is not to sell AI hype. It is to create a concrete decision asset: a call flow, a premium page, an operating-system blueprint or a client demo that makes the next step obvious.</p>
+            <div class="lock-badge">Choose the fastest useful test</div>
+          </main>
+
+          <aside class="final-scroll">
+            <div class="final-panel">
+              <h3>Entry packages</h3>
+              <p><strong>AI Call Agent Sprint:</strong> call flow, agent script, test calls, structured summaries and rollout plan. <strong>3D Product Page Sprint:</strong> art direction, WebGL/3D or motion-led section, copy and deployed page. <strong>Personal AI OS Audit:</strong> system map, project memory, routines and AI workflow blueprint.</p>
+
+              <h3>Proof seeds</h3>
+              <p><strong>Call agent:</strong> FastData voice-agent work and Vapi call-flow patterns. <strong>Visual page:</strong> this tearable AI Studio page plus interactive commercial receipt prototypes. <strong>AI OS:</strong> the current Obsidian/LUMUS operating system with active context, project memory and architecture checks.</p>
+
+              <h3>Fastest next step</h3>
+              <p>Send one concrete workflow, product, or current-system screenshot. I will answer with the smallest useful test: call-agent sprint, visual page sprint, or AI OS audit.</p>
+
+              <h3>Links</h3>
+              <div class="link-grid">
+                <a class="link-card" href="https://maximgrachev.meshly.fr/" target="_blank" rel="noopener noreferrer">
+                  <strong>Portfolio website</strong>
+                  <span>maximgrachev.meshly.fr</span>
+                </a>
+                <a class="link-card" href="https://maximgrachev.meshly.fr/ai-studio/" target="_blank" rel="noopener noreferrer">
+                  <strong>GRACHEV AI STUDIO</strong>
+                  <span>maximgrachev.meshly.fr/ai-studio</span>
+                </a>
+                <a class="link-card" href="https://closeness-mirror-kffh.onrender.com/offers/zk-prototype" target="_blank" rel="noopener noreferrer">
+                  <strong>Interactive offer prototype</strong>
+                  <span>closeness-mirror-kffh.onrender.com/offers/zk-prototype</span>
+                </a>
+                <a class="link-card" href="https://github.com/pirajoke" target="_blank" rel="noopener noreferrer">
+                  <strong>GitHub</strong>
+                  <span>github.com/pirajoke</span>
+                </a>
+                <a class="link-card" href="https://www.linkedin.com/in/maxime-grachev-management-paris/" target="_blank" rel="noopener noreferrer">
+                  <strong>LinkedIn</strong>
+                  <span>linkedin.com/in/maxime-grachev-management-paris</span>
+                </a>
+                <a class="link-card" href="https://www.instagram.com/dvizh_max/" target="_blank" rel="noopener noreferrer">
+                  <strong>Instagram</strong>
+                  <span>instagram.com/dvizh_max</span>
+                </a>
+                <a class="link-card" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">
+                  <strong>Telegram</strong>
+                  <span>t.me/PiraJoke</span>
+                </a>
+                <a class="link-card" href="mailto:maximegrachev@gmail.com">
+                  <strong>Email</strong>
+                  <span>maximegrachev@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="tear-layer" aria-hidden="true"></div>
+    </article>
+  </div>
+
+  <div class="hint" id="hint" aria-hidden="true">
+    <i class="hint__mark"></i>
+    <span>drag the current sheet to reveal the next one</span>
+  </div>
+  <div class="tear-meter" aria-hidden="true">
+    <div class="tear-meter__fill" id="tearMeter"></div>
+  </div>
+
+  <script>
+    const sheets = Array.from(document.querySelectorAll(".sheet"));
+    const progress = document.getElementById("progress");
+    const resetButton = document.getElementById("resetButton");
+    const meter = document.getElementById("tearMeter");
+    const hint = document.getElementById("hint");
+    let current = 0;
+    let drag = null;
+    let isAnimating = false;
+
+    function buildProgress() {
+      sheets.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = "dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Go to page ${index + 1}`);
+        dot.addEventListener("click", () => goTo(index));
+        progress.appendChild(dot);
+      });
+    }
+
+    function updateState() {
+      sheets.forEach((sheet, index) => {
+        sheet.classList.toggle("is-hidden", index < current);
+        sheet.classList.toggle("is-current", index === current);
+        sheet.classList.toggle("is-below", index === current + 1);
+        sheet.style.setProperty("--z", String((sheets.length - index) * 10));
+      });
+      Array.from(progress.children).forEach((dot, index) => {
+        dot.setAttribute("aria-current", index === current ? "true" : "false");
+      });
+      hint.style.opacity = current === sheets.length - 1 ? "0.35" : "1";
+      meter.style.transform = "scaleX(0)";
+    }
+
+    function goTo(index) {
+      if (isAnimating) return;
+      current = Math.max(0, Math.min(index, sheets.length - 1));
+      sheets.forEach((sheet) => {
+        sheet.classList.remove("is-hidden", "is-tearing", "is-torn", "is-locked");
+        resetTearFragments(sheet, false);
+        sheet.style.transform = "";
+      });
+      updateState();
+    }
+
+    function isInteractive(target) {
+      return Boolean(target.closest("a, button"));
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function easeOutCubic(value) {
+      return 1 - Math.pow(1 - clamp(value, 0, 1), 3);
+    }
+
+    function seededNoise(value) {
+      const x = Math.sin(value * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function getTearThreshold() {
+      const shortSide = Math.min(window.innerWidth, window.innerHeight);
+      const compact = window.innerWidth < 720;
+      const threshold = Math.max(compact ? 124 : 210, shortSide * (compact ? 0.27 : 0.34));
+      return Math.min(threshold, compact ? 240 : 430);
+    }
+
+    function buildTearLayer(sheet) {
+      const layer = sheet.querySelector(".tear-layer");
+      const rect = sheet.getBoundingClientRect();
+      const sizeKey = `${Math.round(rect.width)}x${Math.round(rect.height)}`;
+      if (layer.dataset.ready === "true" && layer.dataset.sizeKey === sizeKey) {
+        return;
+      }
+
+      layer.replaceChildren();
+      layer.dataset.ready = "true";
+      layer.dataset.sizeKey = sizeKey;
+
+      const source = sheet.querySelector(".page-whole .page-content");
+      const sheetIndex = Number(sheet.dataset.page || 0);
+      const seamSteps = window.innerWidth < 720 ? 8 : 12;
+      const scrapCount = window.innerWidth < 720 ? 9 : 14;
+      const seam = Array.from({ length: seamSteps + 1 }, (_, index) => {
+        const t = index / seamSteps;
+        const wave = Math.sin(t * Math.PI * 3.4 + sheetIndex * 0.7) * 2.4;
+        const detail = Math.sin(t * Math.PI * 12.7 + sheetIndex * 1.9) * 1.35;
+        const jag = (seededNoise(sheetIndex * 99 + index * 17) - 0.5) * 6.2;
+        return clamp(50 + wave + detail + jag, 42, 58);
+      });
+
+      function seamAt(t) {
+        const scaled = clamp(t, 0, 1) * seamSteps;
+        const index = Math.min(Math.floor(scaled), seamSteps - 1);
+        const local = scaled - index;
+        return seam[index] * (1 - local) + seam[index + 1] * local;
+      }
+
+      function createFragment(role, side, row, points, fiberX, top = 0, bottom = 100, centerY = 0.5) {
+        const fragment = document.createElement("div");
+        const seed = seededNoise((sheetIndex + 1) * 1000 + row * 37 + (side === "left" ? 3 : 11));
+        const clone = source.cloneNode(true);
+
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("a, button, input, textarea, select").forEach((node) => {
+          node.tabIndex = -1;
+        });
+
+        fragment.className = "tear-fragment";
+        fragment.dataset.role = role;
+        fragment.dataset.side = side;
+        fragment.dataset.row = String(row);
+        fragment.dataset.cy = centerY.toFixed(4);
+        fragment.dataset.seed = seed.toFixed(4);
+        fragment.dataset.scrapCount = String(scrapCount);
+        fragment.style.clipPath = `polygon(${points})`;
+        fragment.style.setProperty("--origin-x", `${fiberX}%`);
+        fragment.style.setProperty("--origin-y", `${(centerY * 100).toFixed(2)}%`);
+        fragment.style.setProperty("--fiber-top", `${top.toFixed(3)}%`);
+        fragment.style.setProperty("--fiber-bottom", `${bottom.toFixed(3)}%`);
+        fragment.style.setProperty("--fiber-x", `${fiberX.toFixed(3)}%`);
+        fragment.appendChild(clone);
+        layer.appendChild(fragment);
+      }
+
+      const seamPoints = seam.map((x, index) => ({
+        x,
+        y: (index / seamSteps) * 100,
+      }));
+      const leftMainPoints = [
+        "0% 0%",
+        ...seamPoints.map((point) => `${point.x.toFixed(3)}% ${point.y.toFixed(3)}%`),
+        "0% 100%",
+      ].join(", ");
+      const rightMainPoints = [
+        `${seamPoints[0].x.toFixed(3)}% 0%`,
+        "100% 0%",
+        "100% 100%",
+        ...seamPoints
+          .slice()
+          .reverse()
+          .map((point) => `${point.x.toFixed(3)}% ${point.y.toFixed(3)}%`),
+      ].join(", ");
+      const fiberX = clamp(seamAt(0.5), 38, 62);
+      createFragment("main", "left", -1, leftMainPoints, fiberX, 0, 100, 0.5);
+      createFragment("main", "right", -2, rightMainPoints, fiberX, 0, 100, 0.5);
+
+      for (let row = 0; row < scrapCount; row += 1) {
+        const seed = seededNoise(sheetIndex * 800 + row * 61);
+        const center = (row + 0.5) / scrapCount;
+        const height = 6.5 + seed * 8.5;
+        const top = clamp(center * 100 - height * 0.5, 0, 100);
+        const bottom = clamp(center * 100 + height * 0.5, 0, 100);
+        const mid = (top + bottom) / 2;
+        const seamTop = seamAt(top / 100);
+        const seamMid = seamAt(mid / 100);
+        const seamBottom = seamAt(bottom / 100);
+        const side = seed > 0.48 ? "right" : "left";
+        const depthTop = 5 + seededNoise(row * 41 + sheetIndex) * 10;
+        const depthBottom = 5.5 + seededNoise(row * 47 + sheetIndex) * 12;
+        const overlap = 1.2 + seededNoise(row * 37 + sheetIndex) * 2.4;
+        const curl = (seededNoise(row * 29 + sheetIndex) - 0.5) * 3.2;
+        const points = side === "left"
+          ? [
+              `${clamp(seamTop - depthTop, 0, 100).toFixed(3)}% ${top.toFixed(3)}%`,
+              `${clamp(seamTop + overlap, 0, 100).toFixed(3)}% ${top.toFixed(3)}%`,
+              `${clamp(seamMid + overlap * 0.7, 0, 100).toFixed(3)}% ${mid.toFixed(3)}%`,
+              `${clamp(seamBottom + overlap, 0, 100).toFixed(3)}% ${bottom.toFixed(3)}%`,
+              `${clamp(seamBottom - depthBottom + curl, 0, 100).toFixed(3)}% ${bottom.toFixed(3)}%`,
+              `${clamp(seamMid - Math.max(depthTop, depthBottom) * 0.72, 0, 100).toFixed(3)}% ${mid.toFixed(3)}%`,
+            ].join(", ")
+          : [
+              `${clamp(seamTop - overlap, 0, 100).toFixed(3)}% ${top.toFixed(3)}%`,
+              `${clamp(seamTop + depthTop, 0, 100).toFixed(3)}% ${top.toFixed(3)}%`,
+              `${clamp(seamMid + Math.max(depthTop, depthBottom) * 0.72, 0, 100).toFixed(3)}% ${mid.toFixed(3)}%`,
+              `${clamp(seamBottom + depthBottom + curl, 0, 100).toFixed(3)}% ${bottom.toFixed(3)}%`,
+              `${clamp(seamBottom - overlap, 0, 100).toFixed(3)}% ${bottom.toFixed(3)}%`,
+              `${clamp(seamMid - overlap * 0.7, 0, 100).toFixed(3)}% ${mid.toFixed(3)}%`,
+            ].join(", ");
+        createFragment("scrap", side, row, points, clamp(seamMid, 38, 62), top, bottom, mid / 100);
+      }
+    }
+
+    function resetTearFragments(sheet, animated = true) {
+      const whole = sheet.querySelector(".page-whole");
+      const layer = sheet.querySelector(".tear-layer");
+      const fragments = sheet.querySelectorAll(".tear-fragment");
+      whole.style.opacity = "";
+      layer.style.opacity = "";
+      layer.style.setProperty("--fiber-opacity", "0");
+      fragments.forEach((fragment) => {
+        fragment.style.transition = animated
+          ? "transform 360ms cubic-bezier(.2,.8,.2,1), opacity 260ms ease"
+          : "";
+        fragment.style.transform = "";
+        fragment.style.opacity = "";
+        fragment.style.transitionDelay = "";
+        fragment.style.setProperty("--piece-reveal", "0");
+        fragment.style.setProperty("--cloth-opacity", "0");
+        fragment.style.setProperty("--cloth-opacity-main", "0");
+        fragment.style.setProperty("--fiber-opacity", "0");
+      });
+
+      if (animated) {
+        window.setTimeout(() => {
+          sheet.classList.remove("is-tearing");
+          fragments.forEach((fragment) => {
+            fragment.style.transition = "";
+          });
+        }, 380);
+      }
+    }
+
+    function updateTearFragments(state) {
+      const { sheet, dx, dy, pull, direction } = state;
+      const rect = state.rect;
+      const progressValue = clamp(pull / getTearThreshold(), 0, 1);
+      const tension = easeOutCubic(progressValue);
+      const reveal = clamp((progressValue - 0.1) / 0.58, 0, 1);
+      const open = easeOutCubic(clamp((progressValue - 0.24) / 0.76, 0, 1));
+      const whole = sheet.querySelector(".page-whole");
+      const layer = sheet.querySelector(".tear-layer");
+      const fragments = layer.querySelectorAll(".tear-fragment");
+      const pointerY = state.pointerY ?? state.focusY ?? 0.5;
+      const pullSide = dx >= 0 ? "right" : "left";
+
+      state.focusY = state.focusY == null ? pointerY : state.focusY * 0.72 + pointerY * 0.28;
+      whole.style.opacity = String(1 - clamp((progressValue - 0.88) / 0.12, 0, 0.82));
+      layer.style.opacity = String(0.2 + reveal * 0.8);
+
+      fragments.forEach((fragment) => {
+        const role = fragment.dataset.role || "scrap";
+        const side = fragment.dataset.side;
+        const sideSign = side === "left" ? -1 : 1;
+        const row = Number(fragment.dataset.row);
+        const cy = Number(fragment.dataset.cy);
+        const seed = Number(fragment.dataset.seed);
+        const scrapCount = Number(fragment.dataset.scrapCount || 1);
+        const distance = Math.abs(cy - state.focusY);
+        const falloff = Math.exp(-distance * distance * 12);
+        const pulled = side === pullSide;
+
+        fragment.style.transition = "";
+        fragment.style.setProperty("--cloth-opacity", "0");
+        fragment.style.setProperty("--cloth-opacity-main", "0");
+
+        if (role === "main") {
+          const sheetPull = easeOutCubic(clamp((progressValue - 0.16) / 0.84, 0, 1));
+          const mainReveal = clamp((progressValue - 0.22) / 0.64, 0, 1);
+          const sideWeight = pulled ? 1 : 0.24;
+          const membrane = sheetPull * sideWeight;
+          const curlWave = Math.sin(seed * 8 + tension * 3.6) * 2.2 * membrane;
+          const followX = dx * membrane * (pulled ? 0.14 : 0.028);
+          const followY = dy * membrane * (pulled ? 0.1 : 0.035);
+          const seamOpen = sideSign * open * (7 + falloff * 10 + Math.abs(dx) * 0.016) * sideWeight;
+          const x = followX + seamOpen;
+          const y = followY + curlWave + (cy - 0.5) * 8 * membrane;
+          const rotate = direction * (pulled ? 1.35 : 0.42) * sheetPull + sideSign * membrane * 1.15;
+          const skew = sideSign * membrane * (pulled ? 1.45 : 0.45);
+          const opacity = mainReveal * 0.22 + open * 0.05;
+
+          fragment.style.opacity = String(clamp(opacity, 0, 0.96));
+          fragment.style.setProperty("--piece-reveal", reveal.toFixed(3));
+          fragment.style.setProperty("--cloth-opacity-main", (membrane * 0.18 + reveal * 0.04).toFixed(3));
+          fragment.style.setProperty("--fiber-opacity", String(clamp(open * 0.22 + membrane * 0.16, 0, 0.38)));
+          fragment.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rotate.toFixed(2)}deg) skewY(${skew.toFixed(2)}deg) scaleX(${(1 + membrane * 0.012).toFixed(4)})`;
+          return;
+        }
+
+        const rowFocus = Math.abs(row - (scrapCount - 1) * state.focusY) / Math.max(scrapCount - 1, 1);
+        const nearPointer = Math.exp(-rowFocus * rowFocus * 3.8);
+        const tearStart = 0.18 + distance * 0.54 + rowFocus * 0.18 + (pulled ? 0 : 0.08) + seed * 0.14;
+        const piece = easeOutCubic(clamp((progressValue - tearStart) / 0.5, 0, 1));
+        const pieceReveal = clamp((progressValue - (tearStart - 0.14)) / 0.34, 0, 1);
+        const wave = Math.sin(row * 1.25 + seed * 8 + tension * 6.2);
+        const grip = piece * (0.35 + nearPointer * 0.65);
+        const lift = open * pieceReveal;
+        const split = grip * (8 + nearPointer * 48 + seed * 14);
+        const followX = dx * grip * (pulled ? 0.18 + nearPointer * 0.18 : 0.04 + nearPointer * 0.04);
+        const followY = dy * grip * (0.03 + nearPointer * 0.08);
+        const strayX = (seed - 0.5) * 22 * lift;
+        const flutterY = wave * (2.5 + 8 * nearPointer) * lift;
+        const x = sideSign * split + followX + strayX;
+        const y = followY + flutterY + (cy - 0.5) * 16 * tension * lift;
+        const rotate = sideSign * (4 + nearPointer * 14 + seed * 8) * lift + direction * wave * 2.2 * lift;
+        const skew = sideSign * (1 + nearPointer * 2.4) * lift;
+
+        fragment.style.opacity = String(pieceReveal * (0.64 + reveal * 0.36));
+        fragment.style.setProperty("--piece-reveal", pieceReveal.toFixed(3));
+        fragment.style.setProperty("--cloth-opacity", (pieceReveal * 0.36 + lift * 0.14).toFixed(3));
+        fragment.style.setProperty("--fiber-opacity", String(clamp(lift * 0.9, 0, 0.84)));
+        fragment.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rotate.toFixed(2)}deg) skewY(${skew.toFixed(2)}deg)`;
+      });
+
+      sheet.style.transform = `rotate(${(direction * progressValue * 0.35).toFixed(2)}deg) scale(${(1 - progressValue * 0.004).toFixed(4)})`;
+      meter.style.transform = `scaleX(${progressValue.toFixed(3)})`;
+    }
+
+    function beginDrag(event) {
+      if (isAnimating || isInteractive(event.target)) return;
+      const sheet = sheets[current];
+      const final = sheet.dataset.final === "true";
+      if (final && event.target.closest(".final-scroll")) return;
+      if (!final) {
+        buildTearLayer(sheet);
+        resetTearFragments(sheet, false);
+      }
+      const rect = sheet.getBoundingClientRect();
+      drag = {
+        sheet,
+        final,
+        startX: event.clientX,
+        startY: event.clientY,
+        pointerId: event.pointerId,
+        pull: 0,
+        dx: 0,
+        dy: 0,
+        direction: 1,
+        rect,
+        focusY: null,
+        pointerY: clamp((event.clientY - rect.top) / rect.height, 0.04, 0.96),
+        targetDx: 0,
+        targetDy: 0,
+        targetPull: 0,
+        targetDirection: 1,
+        targetPointerY: clamp((event.clientY - rect.top) / rect.height, 0.04, 0.96),
+        pointerActive: true,
+        frameRequested: false,
+      };
+      sheet.setPointerCapture?.(event.pointerId);
+    }
+
+    function queueDragFrame(activeDrag) {
+      if (activeDrag.frameRequested) return;
+      activeDrag.frameRequested = true;
+      requestAnimationFrame(() => {
+        activeDrag.frameRequested = false;
+        if (drag !== activeDrag) return;
+
+        const softness = 0.24;
+        activeDrag.dx += (activeDrag.targetDx - activeDrag.dx) * softness;
+        activeDrag.dy += (activeDrag.targetDy - activeDrag.dy) * softness;
+        activeDrag.pull += (activeDrag.targetPull - activeDrag.pull) * softness;
+        activeDrag.pointerY += (activeDrag.targetPointerY - activeDrag.pointerY) * 0.18;
+        activeDrag.direction = activeDrag.targetDirection;
+        updateTearFragments(activeDrag);
+
+        const stillSettling =
+          Math.abs(activeDrag.targetDx - activeDrag.dx) > 0.4 ||
+          Math.abs(activeDrag.targetDy - activeDrag.dy) > 0.4 ||
+          Math.abs(activeDrag.targetPull - activeDrag.pull) > 0.4 ||
+          Math.abs(activeDrag.targetPointerY - activeDrag.pointerY) > 0.003;
+        if (activeDrag.pointerActive || stillSettling) {
+          queueDragFrame(activeDrag);
+        }
+      });
+    }
+
+    function moveDrag(event) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      const direction = Math.sign(dx || 1);
+      const pull = Math.hypot(dx, dy);
+      drag.targetPull = pull;
+      drag.targetDx = dx;
+      drag.targetDy = dy;
+      drag.targetDirection = direction;
+      drag.targetPointerY = clamp((event.clientY - drag.rect.top) / drag.rect.height, 0.04, 0.96);
+
+      if (drag.final) {
+        if (pull > 32) {
+          const lockedSheet = drag.sheet;
+          lockedSheet.classList.add("is-locked");
+          setTimeout(() => lockedSheet.classList.remove("is-locked"), 390);
+        }
+        meter.style.transform = "scaleX(0)";
+        return;
+      }
+
+      if (pull > 10) {
+        drag.sheet.classList.add("is-tearing");
+      }
+
+      queueDragFrame(drag);
+    }
+
+    function completeTear(state) {
+      const { sheet, rect, direction, dx, dy } = state;
+      const fragments = sheet.querySelectorAll(".tear-fragment");
+
+      isAnimating = true;
+      sheet.classList.remove("is-tearing");
+      sheet.classList.add("is-torn");
+      sheet.querySelector(".page-whole").style.opacity = "0";
+      sheet.querySelector(".tear-layer").style.opacity = "1";
+      meter.style.transform = "scaleX(1)";
+
+      fragments.forEach((fragment) => {
+        const role = fragment.dataset.role || "scrap";
+        const sideSign = fragment.dataset.side === "left" ? -1 : 1;
+        const row = Number(fragment.dataset.row);
+        const cy = Number(fragment.dataset.cy);
+        const seed = Number(fragment.dataset.seed);
+        const focusDistance = Math.abs(cy - state.focusY);
+        const focusBoost = Math.exp(-focusDistance * 4);
+        const duration = role === "main"
+          ? Math.round(1180 + seed * 160)
+          : Math.round(1080 + seed * 320 + focusBoost * 220);
+        const delay = role === "main" ? 0 : Math.round(focusDistance * 500 + seed * 180);
+        const outX = role === "main"
+          ? sideSign * rect.width * (0.52 + seed * 0.08) + dx * 0.16
+          : sideSign * rect.width * (0.38 + seed * 0.25 + focusBoost * 0.1) + dx * (0.08 + focusBoost * 0.14);
+        const outY = role === "main"
+          ? rect.height * (0.06 + seed * 0.06) + Math.abs(dy) * 0.06
+          : rect.height * (0.07 + cy * 0.2 + seed * 0.14) + Math.abs(dy) * 0.08;
+        const rotate = role === "main"
+          ? sideSign * (8 + seed * 8) + direction * 2.5
+          : sideSign * (22 + seed * 32 + focusBoost * 14) + direction * (row % 3) * 3;
+        const skew = sideSign * (role === "main" ? 2.2 : 2 + seed * 3);
+
+        fragment.style.transition = `transform ${duration}ms cubic-bezier(.16,.78,.12,1), opacity ${duration}ms ease`;
+        fragment.style.transitionDelay = `${delay}ms`;
+        fragment.style.opacity = "0";
+        fragment.style.setProperty("--piece-reveal", "1");
+        fragment.style.setProperty("--cloth-opacity", role === "main" ? "0" : "0.48");
+        fragment.style.setProperty("--cloth-opacity-main", role === "main" ? "0.2" : "0");
+        fragment.style.setProperty("--fiber-opacity", role === "main" ? "0.36" : "0.86");
+        fragment.style.transform = `translate3d(${outX.toFixed(2)}px, ${outY.toFixed(2)}px, 0) rotate(${rotate.toFixed(2)}deg) skewY(${skew.toFixed(2)}deg)`;
+      });
+
+      window.setTimeout(() => {
+        sheet.classList.add("is-hidden");
+        current = Math.min(current + 1, sheets.length - 1);
+        resetTearFragments(sheet, false);
+        sheet.style.transform = "";
+        sheet.classList.remove("is-torn");
+        isAnimating = false;
+        updateState();
+      }, 1850);
+    }
+
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const sheet = drag.sheet;
+      const final = drag.final;
+      drag.pointerActive = false;
+      drag.dx = drag.targetDx;
+      drag.dy = drag.targetDy;
+      drag.pull = drag.targetPull;
+      drag.direction = drag.targetDirection;
+      drag.pointerY = drag.targetPointerY;
+      const shouldTear = !final && drag.targetPull > getTearThreshold();
+      const state = drag;
+
+      sheet.releasePointerCapture?.(event.pointerId);
+      if (shouldTear) {
+        completeTear(state);
+      } else {
+        sheet.style.transform = "";
+        resetTearFragments(sheet, true);
+        meter.style.transform = "scaleX(0)";
+      }
+      drag = null;
+    }
+
+    resetButton.addEventListener("click", () => goTo(0));
+    sheets.forEach((sheet) => {
+      sheet.addEventListener("pointerdown", beginDrag);
+      sheet.addEventListener("pointermove", moveDrag);
+      sheet.addEventListener("pointerup", endDrag);
+      sheet.addEventListener("pointercancel", endDrag);
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown") {
+        goTo(current + 1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        goTo(current - 1);
+      }
+      if (event.key === "Home") {
+        goTo(0);
+      }
+      if (event.key === "End") {
+        goTo(sheets.length - 1);
+      }
+    });
+
+    buildProgress();
+    updateState();
+  </script>
+  <script src="../analytics.js?v=20260707b"></script>
+</body>
+</html>
