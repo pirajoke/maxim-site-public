@@ -528,6 +528,21 @@ body::after {
     pointer-events: none;
 }
 
+/* Safety net: if GSAP (CDN) never loads, reveal the hero anyway.
+   Runs after the JS intro would have finished, so it never cuts into it. */
+.title-word,
+.hero-subtitle,
+.hero-stats {
+    animation: hero-reveal-fallback 0.4s ease 3.5s forwards;
+}
+
+@keyframes hero-reveal-fallback {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .hero-subtitle {
     font-size: clamp(16px, 2vw, 20px);
     color: var(--gray);

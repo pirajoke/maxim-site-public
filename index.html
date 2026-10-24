@@ -16,7 +16,8 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://buy.stripe.com https://checkout.stripe.com; script-src 'self' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <link rel="preload" as="image" href="img/optimized/maxim-portrait-640.jpg" imagesrcset="img/optimized/maxim-portrait-640.jpg 640w, img/optimized/maxim-portrait-960.jpg 960w" imagesizes="(max-width: 768px) 78vw, 340px" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" imagesrcset="img/optimized/maxim-portrait-360.webp 360w, img/optimized/maxim-portrait-540.webp 540w, img/optimized/maxim-portrait-720.webp 720w" imagesizes="(max-width: 768px) 220px, (max-width: 1024px) 260px, 340px" fetchpriority="high">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -59,7 +60,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20260708a">
+    <link rel="stylesheet" href="style.css?v=20261024a">
 </head>
 <body>
     <!-- Glow line -->
@@ -107,14 +108,14 @@
             <div class="hero-photo">
                 <div class="hero-photo-frame">
                     <img
-                        src="img/optimized/maxim-portrait-640.jpg"
-                        srcset="img/optimized/maxim-portrait-640.jpg 640w, img/optimized/maxim-portrait-960.jpg 960w"
-                        sizes="(max-width: 768px) 78vw, 340px"
-                        width="499"
-                        height="640"
+                        src="img/optimized/maxim-portrait-540.webp"
+                        srcset="img/optimized/maxim-portrait-360.webp 360w, img/optimized/maxim-portrait-540.webp 540w, img/optimized/maxim-portrait-720.webp 720w"
+                        sizes="(max-width: 768px) 220px, (max-width: 1024px) 260px, 340px"
+                        width="540"
+                        height="692"
                         alt="Maxim Grachev"
                         fetchpriority="high"
-                        decoding="async">
+                        loading="eager">
                 </div>
                 <div class="hero-photo-decor"></div>
             </div>
@@ -323,16 +324,16 @@
                         <li>Configured multi-model AI routing across Claude Opus, Sonnet, and Haiku for replies, summaries, hints, and fallback behavior</li>
                     </ul>
                     <div class="exp-gallery mirror-gallery">
-                        <img class="bot-shot" src="img/mirror-bot-1.webp" alt="Contact Mirror Telegram bot intro" data-project="Mirror — Telegram Bot Intro" data-badge="AI Psychology Platform" data-desc="Telegram bot onboarding flow introducing Contact Mirror as a calm AI companion for reflective conversations, thoughts, feelings, difficult situations, relationships, and decisions." data-tags="Telegram Bot,Onboarding,Bot UX,AI Companion">
-                        <img class="bot-shot" src="img/mirror-bot-2.webp" alt="Contact Mirror Telegram bot support flow" data-project="Mirror — Support Conversation Flow" data-badge="AI Psychology Platform" data-desc="Telegram bot interaction showing the support positioning: everyday worries, emotions, decisions, perspective, and judgment-free conversation prompts." data-tags="Telegram Bot,Conversation Design,Support UX">
-                        <img class="bot-shot" src="img/mirror-bot-3.webp" alt="Contact Mirror Telegram bot voice interaction" data-project="Mirror — Voice Interaction" data-badge="AI Psychology Platform" data-desc="Voice-enabled Telegram interaction where the bot reflects the user's message and explains its calm mirror approach. Personal name in the response is redacted." data-tags="Voice Message,Telegram Bot,AI Reflection,Privacy">
-                        <img src="img/mirror-1.webp" alt="Mirror admin dashboard" data-project="Mirror — Product Dashboard" data-badge="AI Psychology Platform" data-desc="Admin dashboard for product status, AI reply volume, revenue, profit, requests, latest events, and short activity snapshots. User identifiers are redacted." data-tags="Dashboard,Product Analytics,AI Ops,Telegram">
-                        <img src="img/mirror-2.webp" alt="Mirror users and balance console" data-project="Mirror — User &amp; Balance Console" data-badge="AI Psychology Platform" data-desc="User operations workspace for reply balances, token usage, manual grants, and activity review. Personal names, handles, IDs, and timestamps are redacted." data-tags="Admin Panel,Users,Balances,Privacy">
-                        <img src="img/mirror-3.webp" alt="Mirror group billing settings" data-project="Mirror — Group Billing Rules" data-badge="AI Psychology Platform" data-desc="Group chat billing policy: choose whether the initiator, owner, or group balance covers AI actions in shared conversations." data-tags="Group Billing,Telegram,Product Rules">
-                        <img class="gallery-hidden" src="img/mirror-4.webp" alt="Mirror economics dashboard" data-project="Mirror — Unit Economics" data-badge="AI Psychology Platform" data-desc="Economics workspace for tracking requests, revenue, AI cost, and profit per user. Personal names and activity timestamps are redacted." data-tags="Unit Economics,Revenue,AI Cost,Profit">
-                        <img class="gallery-hidden" src="img/mirror-5.webp" alt="Mirror AI model routing" data-project="Mirror — AI Model Routing" data-badge="AI Psychology Platform" data-desc="Model routing console for reply quality, summary generation, hints, quests, and fallback behavior across Claude Opus, Sonnet, and Haiku." data-tags="Claude,Model Routing,AI Quality,Cost Control">
-                        <img class="gallery-hidden" src="img/mirror-6.webp" alt="Mirror billing management" data-project="Mirror — Subscription Billing" data-badge="AI Psychology Platform" data-desc="Billing management for subscription packages, reply quotas, payment links, manual grants, support offers, and AI cost controls." data-tags="Billing,Subscriptions,Payments,Reply Quotas">
-                        <img class="gallery-hidden" src="img/mirror-7.webp" alt="Mirror bot profile settings" data-project="Mirror — Bot Profile &amp; Texts" data-badge="AI Psychology Platform" data-desc="Bot profile and text management for Russian and English flows, including start text, support text, admin access, and service maintenance actions." data-tags="Bot UX,Localization,Admin Tools,Telegram">
+                        <img loading="lazy" decoding="async" class="bot-shot" src="img/mirror-bot-1.webp" alt="Contact Mirror Telegram bot intro" data-project="Mirror — Telegram Bot Intro" data-badge="AI Psychology Platform" data-desc="Telegram bot onboarding flow introducing Contact Mirror as a calm AI companion for reflective conversations, thoughts, feelings, difficult situations, relationships, and decisions." data-tags="Telegram Bot,Onboarding,Bot UX,AI Companion">
+                        <img loading="lazy" decoding="async" class="bot-shot" src="img/mirror-bot-2.webp" alt="Contact Mirror Telegram bot support flow" data-project="Mirror — Support Conversation Flow" data-badge="AI Psychology Platform" data-desc="Telegram bot interaction showing the support positioning: everyday worries, emotions, decisions, perspective, and judgment-free conversation prompts." data-tags="Telegram Bot,Conversation Design,Support UX">
+                        <img loading="lazy" decoding="async" class="bot-shot" src="img/mirror-bot-3.webp" alt="Contact Mirror Telegram bot voice interaction" data-project="Mirror — Voice Interaction" data-badge="AI Psychology Platform" data-desc="Voice-enabled Telegram interaction where the bot reflects the user's message and explains its calm mirror approach. Personal name in the response is redacted." data-tags="Voice Message,Telegram Bot,AI Reflection,Privacy">
+                        <img loading="lazy" decoding="async" src="img/mirror-1.webp" alt="Mirror admin dashboard" data-project="Mirror — Product Dashboard" data-badge="AI Psychology Platform" data-desc="Admin dashboard for product status, AI reply volume, revenue, profit, requests, latest events, and short activity snapshots. User identifiers are redacted." data-tags="Dashboard,Product Analytics,AI Ops,Telegram">
+                        <img loading="lazy" decoding="async" src="img/mirror-2.webp" alt="Mirror users and balance console" data-project="Mirror — User &amp; Balance Console" data-badge="AI Psychology Platform" data-desc="User operations workspace for reply balances, token usage, manual grants, and activity review. Personal names, handles, IDs, and timestamps are redacted." data-tags="Admin Panel,Users,Balances,Privacy">
+                        <img loading="lazy" decoding="async" src="img/mirror-3.webp" alt="Mirror group billing settings" data-project="Mirror — Group Billing Rules" data-badge="AI Psychology Platform" data-desc="Group chat billing policy: choose whether the initiator, owner, or group balance covers AI actions in shared conversations." data-tags="Group Billing,Telegram,Product Rules">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/mirror-4.webp" alt="Mirror economics dashboard" data-project="Mirror — Unit Economics" data-badge="AI Psychology Platform" data-desc="Economics workspace for tracking requests, revenue, AI cost, and profit per user. Personal names and activity timestamps are redacted." data-tags="Unit Economics,Revenue,AI Cost,Profit">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/mirror-5.webp" alt="Mirror AI model routing" data-project="Mirror — AI Model Routing" data-badge="AI Psychology Platform" data-desc="Model routing console for reply quality, summary generation, hints, quests, and fallback behavior across Claude Opus, Sonnet, and Haiku." data-tags="Claude,Model Routing,AI Quality,Cost Control">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/mirror-6.webp" alt="Mirror billing management" data-project="Mirror — Subscription Billing" data-badge="AI Psychology Platform" data-desc="Billing management for subscription packages, reply quotas, payment links, manual grants, support offers, and AI cost controls." data-tags="Billing,Subscriptions,Payments,Reply Quotas">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/mirror-7.webp" alt="Mirror bot profile settings" data-project="Mirror — Bot Profile &amp; Texts" data-badge="AI Psychology Platform" data-desc="Bot profile and text management for Russian and English flows, including start text, support text, admin access, and service maintenance actions." data-tags="Bot UX,Localization,Admin Tools,Telegram">
                     </div>
                     <div class="exp-tags">
                         <span>AI Psychology</span><span>Telegram Bot</span><span>Admin Dashboard</span><span>Claude</span><span>Billing</span><span>Product Analytics</span>
@@ -357,16 +358,16 @@
                     </ul>
                     <div class="exp-gallery tag-gallery">
                         <div class="gallery-video-tile" role="button" tabindex="0" aria-label="TAG website video walkthrough" data-video-src="img/tag-website-video.mp4" data-project="TAG Website — Video Walkthrough" data-badge="Client Website" data-desc="Video walkthrough of the TAG website experience: premium political consulting positioning, services, projects, team content, and production-ready responsive UI." data-tags="Video,Website,Next.js,Vercel">
-                            <video src="img/tag-website-video.mp4" poster="img/tag-website-1.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
+                            <video src="img/tag-website-video.mp4" poster="img/tag-website-1.jpg" muted playsinline preload="none" aria-hidden="true"></video>
                             <span class="gallery-video-play" aria-hidden="true"></span>
                         </div>
-                        <img src="img/tag-website-1.jpg" alt="TAG website hero section" data-project="TAG Website — Hero Experience" data-badge="Client Website" data-desc="Homepage hero for The Advance Group with NYC visual identity, premium campaign positioning, navigation, and clear contact CTA." data-tags="Homepage,Brand System,Political Consulting">
-                        <img src="img/tag-website-2.jpg" alt="TAG website services and client logos" data-project="TAG Website — Services &amp; Clients" data-badge="Client Website" data-desc="Services overview and trusted-by-leaders section combining lobbying, campaigns, communications, and design into a polished client-facing website flow." data-tags="Services,Client Logos,UX">
-                        <img src="img/tag-website-3.jpg" alt="TAG website client logo marquee" data-project="TAG Website — Client Trust Section" data-badge="Client Website" data-desc="Client logo section designed for credibility and motion-led scanning, supporting the firm's long-term track record and public-sector positioning." data-tags="Client Proof,Marquee,Visual Polish">
-                        <img src="img/tag-website-4.jpg" alt="TAG website impact metrics" data-project="TAG Website — Impact Metrics" data-badge="Client Website" data-desc="Impact and results section presenting TAG's years of experience, campaign outcomes, and trust indicators through a clean editorial layout." data-tags="Impact Metrics,Editorial Layout,Responsive Design">
-                        <img src="img/tag-website-5.jpg" alt="TAG website about and video section" data-project="TAG Website — About &amp; Video Section" data-badge="Client Website" data-desc="About section combining firm positioning, leadership story, embedded video content, and clear internal navigation into the project narrative." data-tags="About Page,Video Block,Storytelling">
-                        <img src="img/tag-website-6.jpg" alt="TAG website team section" data-project="TAG Website — Team Section" data-badge="Client Website" data-desc="Team presentation area with real profile assets, structured biographies, and a polished layout for a consulting firm's public credibility." data-tags="Team Page,Profiles,Content Design">
-                        <img src="img/tag-website-7.jpg" alt="TAG website projects page" data-project="TAG Website — Projects Page" data-badge="Client Website" data-desc="Creative projects page presenting campaign videos, print concepts, direct-response work, and portfolio content in a premium editorial interface." data-tags="Projects,Portfolio,Campaign Creative">
+                        <img loading="lazy" decoding="async" src="img/tag-website-1.jpg" alt="TAG website hero section" data-project="TAG Website — Hero Experience" data-badge="Client Website" data-desc="Homepage hero for The Advance Group with NYC visual identity, premium campaign positioning, navigation, and clear contact CTA." data-tags="Homepage,Brand System,Political Consulting">
+                        <img loading="lazy" decoding="async" src="img/tag-website-2.jpg" alt="TAG website services and client logos" data-project="TAG Website — Services &amp; Clients" data-badge="Client Website" data-desc="Services overview and trusted-by-leaders section combining lobbying, campaigns, communications, and design into a polished client-facing website flow." data-tags="Services,Client Logos,UX">
+                        <img loading="lazy" decoding="async" src="img/tag-website-3.jpg" alt="TAG website client logo marquee" data-project="TAG Website — Client Trust Section" data-badge="Client Website" data-desc="Client logo section designed for credibility and motion-led scanning, supporting the firm's long-term track record and public-sector positioning." data-tags="Client Proof,Marquee,Visual Polish">
+                        <img loading="lazy" decoding="async" src="img/tag-website-4.jpg" alt="TAG website impact metrics" data-project="TAG Website — Impact Metrics" data-badge="Client Website" data-desc="Impact and results section presenting TAG's years of experience, campaign outcomes, and trust indicators through a clean editorial layout." data-tags="Impact Metrics,Editorial Layout,Responsive Design">
+                        <img loading="lazy" decoding="async" src="img/tag-website-5.jpg" alt="TAG website about and video section" data-project="TAG Website — About &amp; Video Section" data-badge="Client Website" data-desc="About section combining firm positioning, leadership story, embedded video content, and clear internal navigation into the project narrative." data-tags="About Page,Video Block,Storytelling">
+                        <img loading="lazy" decoding="async" src="img/tag-website-6.jpg" alt="TAG website team section" data-project="TAG Website — Team Section" data-badge="Client Website" data-desc="Team presentation area with real profile assets, structured biographies, and a polished layout for a consulting firm's public credibility." data-tags="Team Page,Profiles,Content Design">
+                        <img loading="lazy" decoding="async" src="img/tag-website-7.jpg" alt="TAG website projects page" data-project="TAG Website — Projects Page" data-badge="Client Website" data-desc="Creative projects page presenting campaign videos, print concepts, direct-response work, and portfolio content in a premium editorial interface." data-tags="Projects,Portfolio,Campaign Creative">
                     </div>
                     <div class="exp-tags">
                         <span>Website</span><span>Next.js</span><span>React</span><span>Vercel</span><span>Responsive Design</span><span>Client Website</span>
@@ -390,11 +391,11 @@
                         <li>Achieved €0.70 per 3-min call with natural Polish voice and real-time cost tracking per call</li>
                     </ul>
                     <div class="exp-gallery sales-gallery">
-                        <img src="img/fastdata-1.webp" alt="FastData Dashboard" data-project="FastData — Analytics Dashboard" data-badge="Voice Agent" data-desc="Real-time dashboard with call metrics: 87 total calls, 33% conversion rate, €0.045 avg cost per call. Tracks outcomes, durations, and Twilio billing." data-tags="Dashboard,Analytics,Metrics,Twilio">
-                        <img src="img/fastdata-2.webp" alt="FastData Calls View" data-project="FastData — Call Workspace" data-badge="Voice Agent" data-desc="Call management workspace with filtering by company, contact, outcome, and status. Includes call summaries, CSV export, and detailed per-call views." data-tags="CRM,Call Management,Database,PostgreSQL">
-                        <img class="bot-shot" src="img/fastdata-3.webp" alt="Telegram Bot Menu" data-project="FastData — Telegram Control Panel" data-badge="Telegram Bot" data-desc="Telegram bot with full control panel: overview, billing, queue, history, lead management, prompt editing, and live PostgreSQL browser — all from mobile." data-tags="Telegram,Bot,Control Panel,Mobile">
-                        <img class="bot-shot" src="img/fastdata-4.webp" alt="Telegram Add Lead" data-project="FastData — Lead Management" data-badge="Telegram Bot" data-desc="Add Lead mode: guided flow for adding new leads via Telegram. Data syncs to Lead Registry and PostgreSQL, automatically queued for calling." data-tags="Lead Management,CRM,Telegram,Automation">
-                        <img class="bot-shot" src="img/fastdata-5.webp" alt="Telegram Prompt Editor" data-project="FastData — Prompt Management" data-badge="Telegram Bot" data-desc="Prompt update mode accessible from Telegram: modify AI agent's conversation script, schedule calls in Warsaw time, run system checks — all without touching code." data-tags="Prompt Engineering,DevOps,Telegram,Remote Management">
+                        <img loading="lazy" decoding="async" src="img/fastdata-1.webp" alt="FastData Dashboard" data-project="FastData — Analytics Dashboard" data-badge="Voice Agent" data-desc="Real-time dashboard with call metrics: 87 total calls, 33% conversion rate, €0.045 avg cost per call. Tracks outcomes, durations, and Twilio billing." data-tags="Dashboard,Analytics,Metrics,Twilio">
+                        <img loading="lazy" decoding="async" src="img/fastdata-2.webp" alt="FastData Calls View" data-project="FastData — Call Workspace" data-badge="Voice Agent" data-desc="Call management workspace with filtering by company, contact, outcome, and status. Includes call summaries, CSV export, and detailed per-call views." data-tags="CRM,Call Management,Database,PostgreSQL">
+                        <img loading="lazy" decoding="async" class="bot-shot" src="img/fastdata-3.webp" alt="Telegram Bot Menu" data-project="FastData — Telegram Control Panel" data-badge="Telegram Bot" data-desc="Telegram bot with full control panel: overview, billing, queue, history, lead management, prompt editing, and live PostgreSQL browser — all from mobile." data-tags="Telegram,Bot,Control Panel,Mobile">
+                        <img loading="lazy" decoding="async" class="bot-shot" src="img/fastdata-4.webp" alt="Telegram Add Lead" data-project="FastData — Lead Management" data-badge="Telegram Bot" data-desc="Add Lead mode: guided flow for adding new leads via Telegram. Data syncs to Lead Registry and PostgreSQL, automatically queued for calling." data-tags="Lead Management,CRM,Telegram,Automation">
+                        <img loading="lazy" decoding="async" class="bot-shot" src="img/fastdata-5.webp" alt="Telegram Prompt Editor" data-project="FastData — Prompt Management" data-badge="Telegram Bot" data-desc="Prompt update mode accessible from Telegram: modify AI agent's conversation script, schedule calls in Warsaw time, run system checks — all without touching code." data-tags="Prompt Engineering,DevOps,Telegram,Remote Management">
                     </div>
                     <div class="exp-tags">
                         <span>AI Voice Agent</span><span>Vapi.ai</span><span>Python</span><span>Twilio</span><span>ElevenLabs</span><span>GPT-4o-mini</span><span>Telegram Bot</span>
@@ -419,7 +420,7 @@
                     <div class="ops-pipeline">
                         <div class="pipeline-step">
                             <div class="pipeline-icon">
-                                <img src="img/icon-krisp.webp" alt="Krisp" width="80" height="80">
+                                <img loading="lazy" decoding="async" src="img/icon-krisp.webp" alt="Krisp" width="80" height="80">
                             </div>
                             <span>Krisp</span>
                             <small>Voice capture</small>
@@ -427,7 +428,7 @@
                         <div class="pipeline-arrow">→</div>
                         <div class="pipeline-step">
                             <div class="pipeline-icon">
-                                <img src="img/icon-obsidian.webp" alt="Obsidian" width="80" height="80">
+                                <img loading="lazy" decoding="async" src="img/icon-obsidian.webp" alt="Obsidian" width="80" height="80">
                             </div>
                             <span>Obsidian</span>
                             <small>Knowledge base</small>
@@ -435,7 +436,7 @@
                         <div class="pipeline-arrow">→</div>
                         <div class="pipeline-step">
                             <div class="pipeline-icon">
-                                <img src="img/icon-claude.webp" alt="Claude" width="80" height="80">
+                                <img loading="lazy" decoding="async" src="img/icon-claude.webp" alt="Claude" width="80" height="80">
                             </div>
                             <span>Claude</span>
                             <small>AI processing</small>
@@ -443,7 +444,7 @@
                         <div class="pipeline-arrow">→</div>
                         <div class="pipeline-step">
                             <div class="pipeline-icon">
-                                <img src="img/icon-telegram.webp" alt="Telegram" width="80" height="80">
+                                <img loading="lazy" decoding="async" src="img/icon-telegram.webp" alt="Telegram" width="80" height="80">
                             </div>
                             <span>Telegram</span>
                             <small>Delivery & alerts</small>
@@ -470,14 +471,14 @@
                         <li>Contributed to field deployments: mini-PC, routers, Raspberry Pi, digital signage hardware (slimscreen, LG, Android)</li>
                     </ul>
                     <div class="exp-gallery inovshop-gallery">
-                        <img src="img/inovshop-1.webp" alt="Boulanger Multi-écoute" data-project="Boulanger — Multi-écoute" data-badge="INOVSHOP Group" data-desc="Connected multiple headphone brands to a single player to improve in-store active listening experience. Conducted phygital solution testing and assembled the full solution with step-by-step documentation." data-tags="Phygital,Boulanger,Active Listening,Testing">
-                        <img src="img/inovshop-2.webp" alt="Amazon Parapharmacie" data-project="Amazon Parapharmacie — Italy" data-badge="INOVSHOP Group" data-desc="Digital signage deployment for Amazon's first physical store in Italy — Amazon Parapharmacie &amp; Beauty in Milan. Configured ~50 Slimscreen displays on Inovhub platform. Device/MAC association for centralized management. Media testing and on-site support for installed screens (stabilization, field assistance). Multi-site deployment across Italy." data-tags="Amazon,Slimscreen,Inovhub,Digital Signage,Italy,Multi-site">
-                        <img src="img/inovshop-3.webp" alt="Inovshop digital display" data-project="Microsoft Xbox — FNAC" data-badge="INOVSHOP Group" data-desc="Digital signage deployment for Microsoft Xbox at FNAC stores across France. Configured ~30 Raspberry Pi 4 units and associated them on Inovhub platform for centralized management. Device/MAC association, media testing, and on-site support for installed screens (stabilization, field assistance). Multi-site deployment across France." data-tags="Microsoft,Xbox,FNAC,Raspberry Pi,Inovhub,France,Multi-site">
-                        <img class="gallery-hidden" src="img/inovshop-4.webp" alt="Linvosges in-store digital display" data-project="Linvosges — In-store Digital Display" data-badge="INOVSHOP Group" data-desc="In-store connected display inside a Linvosges retail space. Field validation of screen integration, content rendering, and retail user experience in a live store environment." data-tags="Linvosges,Digital Signage,Retail UX,Field Testing">
-                        <img class="gallery-hidden" src="img/inovshop-5.webp" alt="Amazon Salon retail experience" data-project="Amazon Salon — Beauty Retail Experience" data-badge="INOVSHOP Group" data-desc="Beauty retail environment reference for phygital user experience: embedded screens, branded shelves, and digital content integrated into the in-store journey." data-tags="Amazon Salon,Beauty Retail,Phygital,Retail UX">
-                        <img class="gallery-hidden" src="img/inovshop-6.webp" alt="L'Oréal Paris connected product display" data-project="L'Oréal Paris — Connected Product Display" data-badge="INOVSHOP Group" data-desc="Connected product presentation combining physical product handling with embedded digital content. UX reference for beauty retail interaction and digital signage." data-tags="L'Oréal,Connected Display,Beauty Tech,Retail UX">
-                        <img class="gallery-hidden" src="img/inovshop-7.webp" alt="Bang & Olufsen active listening display" data-project="Bang &amp; Olufsen — Active Listening Display" data-badge="INOVSHOP Group" data-desc="Premium audio retail display with headphones, speakers, and product selectors. Field UX reference for multi-device active listening and in-store product discovery." data-tags="Bang &amp; Olufsen,Audio Retail,Active Listening,UX">
-                        <img class="gallery-hidden" src="img/inovshop-8.webp" alt="Tab'Shop POS retail media deployment" data-project="Tab'Shop — POS &amp; Retail Media" data-badge="INOVSHOP Group" data-desc="Point-of-sale environment with customer-facing screens, shelf signage, and checkout constraints. Field view for POS digitalization, retail media, and in-store deployment." data-tags="Tab'Shop,POS,Retail Media,Digital Signage,Field Deployment">
+                        <img loading="lazy" decoding="async" src="img/inovshop-1.webp" alt="Boulanger Multi-écoute" data-project="Boulanger — Multi-écoute" data-badge="INOVSHOP Group" data-desc="Connected multiple headphone brands to a single player to improve in-store active listening experience. Conducted phygital solution testing and assembled the full solution with step-by-step documentation." data-tags="Phygital,Boulanger,Active Listening,Testing">
+                        <img loading="lazy" decoding="async" src="img/inovshop-2.webp" alt="Amazon Parapharmacie" data-project="Amazon Parapharmacie — Italy" data-badge="INOVSHOP Group" data-desc="Digital signage deployment for Amazon's first physical store in Italy — Amazon Parapharmacie &amp; Beauty in Milan. Configured ~50 Slimscreen displays on Inovhub platform. Device/MAC association for centralized management. Media testing and on-site support for installed screens (stabilization, field assistance). Multi-site deployment across Italy." data-tags="Amazon,Slimscreen,Inovhub,Digital Signage,Italy,Multi-site">
+                        <img loading="lazy" decoding="async" src="img/inovshop-3.webp" alt="Inovshop digital display" data-project="Microsoft Xbox — FNAC" data-badge="INOVSHOP Group" data-desc="Digital signage deployment for Microsoft Xbox at FNAC stores across France. Configured ~30 Raspberry Pi 4 units and associated them on Inovhub platform for centralized management. Device/MAC association, media testing, and on-site support for installed screens (stabilization, field assistance). Multi-site deployment across France." data-tags="Microsoft,Xbox,FNAC,Raspberry Pi,Inovhub,France,Multi-site">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/inovshop-4.webp" alt="Linvosges in-store digital display" data-project="Linvosges — In-store Digital Display" data-badge="INOVSHOP Group" data-desc="In-store connected display inside a Linvosges retail space. Field validation of screen integration, content rendering, and retail user experience in a live store environment." data-tags="Linvosges,Digital Signage,Retail UX,Field Testing">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/inovshop-5.webp" alt="Amazon Salon retail experience" data-project="Amazon Salon — Beauty Retail Experience" data-badge="INOVSHOP Group" data-desc="Beauty retail environment reference for phygital user experience: embedded screens, branded shelves, and digital content integrated into the in-store journey." data-tags="Amazon Salon,Beauty Retail,Phygital,Retail UX">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/inovshop-6.webp" alt="L'Oréal Paris connected product display" data-project="L'Oréal Paris — Connected Product Display" data-badge="INOVSHOP Group" data-desc="Connected product presentation combining physical product handling with embedded digital content. UX reference for beauty retail interaction and digital signage." data-tags="L'Oréal,Connected Display,Beauty Tech,Retail UX">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/inovshop-7.webp" alt="Bang & Olufsen active listening display" data-project="Bang &amp; Olufsen — Active Listening Display" data-badge="INOVSHOP Group" data-desc="Premium audio retail display with headphones, speakers, and product selectors. Field UX reference for multi-device active listening and in-store product discovery." data-tags="Bang &amp; Olufsen,Audio Retail,Active Listening,UX">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/inovshop-8.webp" alt="Tab'Shop POS retail media deployment" data-project="Tab'Shop — POS &amp; Retail Media" data-badge="INOVSHOP Group" data-desc="Point-of-sale environment with customer-facing screens, shelf signage, and checkout constraints. Field view for POS digitalization, retail media, and in-store deployment." data-tags="Tab'Shop,POS,Retail Media,Digital Signage,Field Deployment">
                     </div>
                     <div class="exp-tags">
                         <span>Digital Signage</span><span>Agile</span><span>GitLab</span><span>Harvest</span><span>Raspberry Pi</span><span>RACI</span>
@@ -498,9 +499,9 @@
                         <li>Built distribution network across the city for the food tech startup</li>
                     </ul>
                     <div class="exp-gallery">
-                        <img src="img/tasty-1.webp" alt="TastyAlmaty food" data-project="TastyAlmaty — Healthy Food Delivery" data-badge="Startup" data-desc="Co-founded a healthy food delivery startup in Almaty, Kazakhstan. Built B2B partnerships with coworking spaces, gyms, and yoga studios. Developed distribution network across the city." data-tags="Food Tech,B2B,Growth,Almaty">
-                        <img src="img/tasty-2.webp" alt="TastyAlmaty meals" data-project="TastyAlmaty — Meal Prep Service" data-badge="Startup" data-desc="Developed and scaled a healthy meal prep service targeting health-conscious professionals in Almaty. Managed client feedback loop to improve product quality." data-tags="Meal Prep,Health,Customer Feedback">
-                        <img src="img/tasty-3.webp" alt="TastyAlmaty delivery" data-project="TastyAlmaty — Distribution Network" data-badge="Startup" data-desc="Built partnerships with coworking spaces, yoga studios, and sports clubs across Almaty for healthy food delivery distribution points." data-tags="Partnerships,Distribution,B2B">
+                        <img loading="lazy" decoding="async" src="img/tasty-1.webp" alt="TastyAlmaty food" data-project="TastyAlmaty — Healthy Food Delivery" data-badge="Startup" data-desc="Co-founded a healthy food delivery startup in Almaty, Kazakhstan. Built B2B partnerships with coworking spaces, gyms, and yoga studios. Developed distribution network across the city." data-tags="Food Tech,B2B,Growth,Almaty">
+                        <img loading="lazy" decoding="async" src="img/tasty-2.webp" alt="TastyAlmaty meals" data-project="TastyAlmaty — Meal Prep Service" data-badge="Startup" data-desc="Developed and scaled a healthy meal prep service targeting health-conscious professionals in Almaty. Managed client feedback loop to improve product quality." data-tags="Meal Prep,Health,Customer Feedback">
+                        <img loading="lazy" decoding="async" src="img/tasty-3.webp" alt="TastyAlmaty delivery" data-project="TastyAlmaty — Distribution Network" data-badge="Startup" data-desc="Built partnerships with coworking spaces, yoga studios, and sports clubs across Almaty for healthy food delivery distribution points." data-tags="Partnerships,Distribution,B2B">
                     </div>
                     <div class="exp-tags">
                         <span>B2B Sales</span><span>Food Tech</span><span>Growth</span><span>Partnerships</span>
@@ -537,8 +538,8 @@
                         <li>First tap-to-ask model with gamified token earning system</li>
                     </ul>
                     <div class="exp-gallery">
-                        <img src="img/gptapbot-1.webp" alt="GPTapBot mascot" data-project="GPTapBot — AI Telegram Bot" data-badge="Product" data-desc="Unified access to Midjourney, ChatGPT, DALL-E, file converter and text-to-speech in one Telegram bot. Simplified AI for everyone — no complex registrations or expensive subscriptions. First tap-to-ask model with gamified token earning." data-tags="AI,Telegram,ChatGPT,Midjourney,DALL-E">
-                        <img src="img/gptapbot-2.webp" alt="GPTapBot interface" data-project="GPTapBot — Chat Interface" data-badge="Product" data-desc="Built an intuitive chat interface allowing users to interact with multiple AI models seamlessly. Integrated Midjourney image generation, ChatGPT conversations, and file conversion in a single bot." data-tags="UX,Bot Design,AI Integration">
+                        <img loading="lazy" decoding="async" src="img/gptapbot-1.webp" alt="GPTapBot mascot" data-project="GPTapBot — AI Telegram Bot" data-badge="Product" data-desc="Unified access to Midjourney, ChatGPT, DALL-E, file converter and text-to-speech in one Telegram bot. Simplified AI for everyone — no complex registrations or expensive subscriptions. First tap-to-ask model with gamified token earning." data-tags="AI,Telegram,ChatGPT,Midjourney,DALL-E">
+                        <img loading="lazy" decoding="async" src="img/gptapbot-2.webp" alt="GPTapBot interface" data-project="GPTapBot — Chat Interface" data-badge="Product" data-desc="Built an intuitive chat interface allowing users to interact with multiple AI models seamlessly. Integrated Midjourney image generation, ChatGPT conversations, and file conversion in a single bot." data-tags="UX,Bot Design,AI Integration">
                     </div>
                     <div class="exp-tags">
                         <span>AI</span><span>Telegram Bot</span><span>Product</span><span>ChatGPT</span><span>Midjourney</span>
@@ -576,9 +577,9 @@
                         <li>Lead prospecting, presentations & closing deals</li>
                     </ul>
                     <div class="exp-gallery">
-                        <img src="img/heliofold-1.webp" alt="HelioPort Solar Carports" data-project="HelioPort — Solar Car-Ports" data-badge="Heliofold Solar" data-desc="Solar carports with steel support columns, beams, and roofing elements. Deployable on retail, residential, and industrial parking lots. 3 kWp per parking lot." data-tags="Solar,Carports,B2B,Energy">
-                        <img src="img/heliofold-2.webp" alt="HelioWatt Battery Storage" data-project="HelioWatt — Containerized Battery Storage" data-badge="Heliofold Solar" data-desc="Containerized ready-to-use battery storage units from 256 to 1024 kWh. LiFePO4 batteries, 8000+ cycles, supports on-grid and off-grid applications." data-tags="Battery,Storage,Energy,Industrial">
-                        <img src="img/heliofold-3.webp" alt="HelioFold Solar System" data-project="HelioFold — Foldable On-Ground Solar System" data-badge="Heliofold Solar" data-desc="Pre-assembled and pre-wired solar module blocks, foldable and packed vertically. Customizable from 25 to 250 kWp. Enhanced land ratio per kWp." data-tags="Solar,Foldable,Green Energy,Innovation">
+                        <img loading="lazy" decoding="async" src="img/heliofold-1.webp" alt="HelioPort Solar Carports" data-project="HelioPort — Solar Car-Ports" data-badge="Heliofold Solar" data-desc="Solar carports with steel support columns, beams, and roofing elements. Deployable on retail, residential, and industrial parking lots. 3 kWp per parking lot." data-tags="Solar,Carports,B2B,Energy">
+                        <img loading="lazy" decoding="async" src="img/heliofold-2.webp" alt="HelioWatt Battery Storage" data-project="HelioWatt — Containerized Battery Storage" data-badge="Heliofold Solar" data-desc="Containerized ready-to-use battery storage units from 256 to 1024 kWh. LiFePO4 batteries, 8000+ cycles, supports on-grid and off-grid applications." data-tags="Battery,Storage,Energy,Industrial">
+                        <img loading="lazy" decoding="async" src="img/heliofold-3.webp" alt="HelioFold Solar System" data-project="HelioFold — Foldable On-Ground Solar System" data-badge="Heliofold Solar" data-desc="Pre-assembled and pre-wired solar module blocks, foldable and packed vertically. Customizable from 25 to 250 kWp. Enhanced land ratio per kWp." data-tags="Solar,Foldable,Green Energy,Innovation">
                     </div>
                     <div class="exp-tags">
                         <span>Solar Energy</span><span>B2B Sales</span><span>Pipeline</span>
@@ -602,9 +603,9 @@
                     <h3>Meshly SaaS</h3>
                     <p>SaaS platform for project managers — built during SKEMA Master's program. Streamlining PM workflows with modern tools.</p>
                     <div class="exp-gallery">
-                        <img src="img/meshly-1.webp" alt="Meshly Network Graph" data-project="Meshly — Network Graph" data-badge="SaaS Product" data-desc="Interactive graph visualization of your professional network. Filter contacts by role — Analyst, Data Scientist, Developer, Manager. Add connections, import friends, and explore relationship clusters in real-time." data-tags="SaaS,Graph,Network,Visualization">
-                        <img src="img/meshly-2.webp" alt="Meshly Projects Dashboard" data-project="Meshly — Projects Dashboard" data-badge="SaaS Product" data-desc="Project management hub with client-specific boards. Track projects like Cargiologue, Linvosges, Inovshop, and n8n integrations — each with auto-generated covers, metadata, and calendar sync." data-tags="Dashboard,Projects,CRM,Management">
-                        <img src="img/meshly-3.webp" alt="Meshly Interactions & AI" data-project="Meshly — Interactions & AI Assistant" data-badge="SaaS Product" data-desc="Smart interaction feed auto-organized by keywords from calendar events. Meetings are grouped into folders (IT, Marketing) with topics, timestamps, and duration. Built-in AI assistant for navigating contacts, meetings, and getting contextual recommendations." data-tags="AI,Calendar,Automation,Meetings">
+                        <img loading="lazy" decoding="async" src="img/meshly-1.webp" alt="Meshly Network Graph" data-project="Meshly — Network Graph" data-badge="SaaS Product" data-desc="Interactive graph visualization of your professional network. Filter contacts by role — Analyst, Data Scientist, Developer, Manager. Add connections, import friends, and explore relationship clusters in real-time." data-tags="SaaS,Graph,Network,Visualization">
+                        <img loading="lazy" decoding="async" src="img/meshly-2.webp" alt="Meshly Projects Dashboard" data-project="Meshly — Projects Dashboard" data-badge="SaaS Product" data-desc="Project management hub with client-specific boards. Track projects like Cargiologue, Linvosges, Inovshop, and n8n integrations — each with auto-generated covers, metadata, and calendar sync." data-tags="Dashboard,Projects,CRM,Management">
+                        <img loading="lazy" decoding="async" src="img/meshly-3.webp" alt="Meshly Interactions & AI" data-project="Meshly — Interactions & AI Assistant" data-badge="SaaS Product" data-desc="Smart interaction feed auto-organized by keywords from calendar events. Meetings are grouped into folders (IT, Marketing) with topics, timestamps, and duration. Built-in AI assistant for navigating contacts, meetings, and getting contextual recommendations." data-tags="AI,Calendar,Automation,Meetings">
                     </div>
                     <div class="project-tags">
                         <span>SaaS</span><span>Project Management</span><span>SKEMA</span>
@@ -627,8 +628,8 @@
                     <h3>TastyAlmaty</h3>
                     <p>Co-founded healthy food delivery startup. Built B2B partnerships with coworking spaces, gyms & yoga studios across Almaty.</p>
                     <div class="exp-gallery">
-                        <img src="img/tasty-4.webp" alt="TastyAlmaty meal storage" data-project="TastyAlmaty — Meal Storage" data-badge="Startup" data-desc="Ready-to-deliver healthy meals stored in commercial refrigerators. Daily batch production for distribution across Almaty's darkstores and delivery points." data-tags="Food Storage,Delivery,Operations,Almaty">
-                        <img src="img/tasty-5.webp" alt="TastyAlmaty kitchen" data-project="TastyAlmaty — Production Kitchen" data-badge="Startup" data-desc="Commercial kitchen for panini and meal prep production. Team preparing daily batches of healthy meals for delivery across Almaty." data-tags="Kitchen,Production,Panini,Meal Prep">
+                        <img loading="lazy" decoding="async" src="img/tasty-4.webp" alt="TastyAlmaty meal storage" data-project="TastyAlmaty — Meal Storage" data-badge="Startup" data-desc="Ready-to-deliver healthy meals stored in commercial refrigerators. Daily batch production for distribution across Almaty's darkstores and delivery points." data-tags="Food Storage,Delivery,Operations,Almaty">
+                        <img loading="lazy" decoding="async" src="img/tasty-5.webp" alt="TastyAlmaty kitchen" data-project="TastyAlmaty — Production Kitchen" data-badge="Startup" data-desc="Commercial kitchen for panini and meal prep production. Team preparing daily batches of healthy meals for delivery across Almaty." data-tags="Kitchen,Production,Panini,Meal Prep">
                     </div>
                     <div class="project-tags">
                         <span>Startup</span><span>Food Tech</span><span>Growth</span>
@@ -641,7 +642,7 @@
                     <h3>Heliofold Solar</h3>
                     <p>Built and managed commercial pipeline for solar energy solutions. Prospecting, presentations & deal closing in the energy/tech sector.</p>
                     <div class="exp-gallery">
-                        <img src="img/heliofold-4.webp" alt="Heliofold Factory Brașov" data-project="Heliofold — Factory in Brașov, Romania" data-badge="Heliofold Solar" data-desc="Solar panel assembly and production facility in Brașov, Romania. On-site manufacturing of foldable solar module blocks with quality control and testing before deployment across Europe." data-tags="Factory,Manufacturing,Romania,Solar Panels">
+                        <img loading="lazy" decoding="async" src="img/heliofold-4.webp" alt="Heliofold Factory Brașov" data-project="Heliofold — Factory in Brașov, Romania" data-badge="Heliofold Solar" data-desc="Solar panel assembly and production facility in Brașov, Romania. On-site manufacturing of foldable solar module blocks with quality control and testing before deployment across Europe." data-tags="Factory,Manufacturing,Romania,Solar Panels">
                     </div>
                     <div class="project-tags">
                         <span>Solar Energy</span><span>B2B</span><span>Sales</span>
@@ -654,10 +655,10 @@
                     <h3>Ask your GIT — AI for any repo</h3>
                     <p>Chrome extension that adds an "Ask your GIT" button to every GitHub repo. Ask AI about any project, get instant summaries, chat about the code, and install with one click using Claude Code, Cursor, or Codex.</p>
                     <div class="exp-gallery">
-                        <img src="img/smile-1.webp" alt="Ask your GIT dropdown menu" data-project="Ask your GIT — Install Button" data-badge="Chrome Extension" data-desc="One-click 'Ask your GIT' button injected next to GitHub's Code button. Choose between Claude Code, Cursor, Codex, or add custom tools. Shows repo trust info: stars, license, last commit." data-tags="Chrome Extension,GitHub,Claude Code,Cursor,Codex">
-                        <img class="gallery-hidden" src="img/smile-2.webp" alt="Ask your GIT AI Chat" data-project="Ask your GIT — AI Repo Chat" data-badge="Chrome Extension" data-desc="Ask AI anything about a repo without reading the code. Three model tiers: Haiku (free &amp; fast), Sonnet (deep analysis), Opus (maximum intelligence). Summaries cached for 24h." data-tags="AI Chat,Haiku,Sonnet,Opus,Claude API">
-                        <img src="img/smile-3.webp" alt="Ask your GIT Settings" data-project="Ask your GIT — Settings Panel" data-badge="Chrome Extension" data-desc="Extension settings: choose terminal app (auto-detect), configure Claude API key for AI-powered summaries, and launch Ask your GIT with one click." data-tags="Settings,Terminal,API Key,Configuration">
-                        <img class="gallery-hidden" src="img/smile-4.webp" alt="Ask your GIT Custom Tools" data-project="Ask your GIT — Custom Tool Providers" data-badge="Chrome Extension" data-desc="Add any AI coding tool as a custom provider: Windsurf, Antigravity, JetBrains AI, Gemini, Copilot, OpenCode, Kiro, Zed, Aider, Amp — or define your own with URL/command placeholders." data-tags="Custom Tools,IDE Integration,Extensibility,Developer Tools">
+                        <img loading="lazy" decoding="async" src="img/smile-1.webp" alt="Ask your GIT dropdown menu" data-project="Ask your GIT — Install Button" data-badge="Chrome Extension" data-desc="One-click 'Ask your GIT' button injected next to GitHub's Code button. Choose between Claude Code, Cursor, Codex, or add custom tools. Shows repo trust info: stars, license, last commit." data-tags="Chrome Extension,GitHub,Claude Code,Cursor,Codex">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/smile-2.webp" alt="Ask your GIT AI Chat" data-project="Ask your GIT — AI Repo Chat" data-badge="Chrome Extension" data-desc="Ask AI anything about a repo without reading the code. Three model tiers: Haiku (free &amp; fast), Sonnet (deep analysis), Opus (maximum intelligence). Summaries cached for 24h." data-tags="AI Chat,Haiku,Sonnet,Opus,Claude API">
+                        <img loading="lazy" decoding="async" src="img/smile-3.webp" alt="Ask your GIT Settings" data-project="Ask your GIT — Settings Panel" data-badge="Chrome Extension" data-desc="Extension settings: choose terminal app (auto-detect), configure Claude API key for AI-powered summaries, and launch Ask your GIT with one click." data-tags="Settings,Terminal,API Key,Configuration">
+                        <img loading="lazy" decoding="async" class="gallery-hidden" src="img/smile-4.webp" alt="Ask your GIT Custom Tools" data-project="Ask your GIT — Custom Tool Providers" data-badge="Chrome Extension" data-desc="Add any AI coding tool as a custom provider: Windsurf, Antigravity, JetBrains AI, Gemini, Copilot, OpenCode, Kiro, Zed, Aider, Amp — or define your own with URL/command placeholders." data-tags="Custom Tools,IDE Integration,Extensibility,Developer Tools">
                     </div>
                     <div class="project-tags">
                         <span>Chrome Extension</span><span>AI</span><span>Open Source</span><span>Developer Tools</span>
@@ -678,7 +679,7 @@
             </div>
             <article class="service-product reveal-up" aria-labelledby="intro-call-title">
                 <div class="service-product-photo">
-                    <img src="img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
+                    <img loading="lazy" decoding="async" src="img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
                 </div>
                 <div class="service-product-body">
                     <span class="service-product-kicker">1 EUR product call</span>
@@ -702,7 +703,7 @@
             </article>
             <article class="service-product reveal-up" aria-labelledby="pos-consulting-title">
                 <div class="service-product-photo">
-                    <img src="img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
+                    <img loading="lazy" decoding="async" src="img/pos-consulting-workflow.png" alt="Krisp, Obsidian, Claude and Telegram workflow">
                 </div>
                 <div class="service-product-body">
                     <span class="service-product-kicker">Featured paid service</span>
@@ -811,7 +812,7 @@
         <button class="lightbox-next" id="lightboxNext">&#8250;</button>
         <div class="lightbox-content">
             <div class="lightbox-image">
-                <img id="lightboxImg" src="" alt="">
+                <img loading="lazy" decoding="async" id="lightboxImg" src="" alt="">
                 <video id="lightboxVideo" controls playsinline style="display:none"></video>
             </div>
             <div class="lightbox-info">
@@ -876,7 +877,7 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
-    <script src="script.js?v=20260320c"></script>
+    <script src="script.js?v=20261024a"></script>
     <script src="analytics.js?v=20260707d"></script>
 </body>
 </html>

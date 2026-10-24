@@ -111,36 +111,41 @@ function initCharReveal() {
 // ========== GSAP ANIMATIONS ==========
 gsap.registerPlugin(ScrollTrigger);
 
-// Hero entrance
-const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-heroTl
-    .from('.hero-photo', {
-        x: -80,
-        opacity: 0,
-        duration: 1.2,
-        delay: 0.2
-    })
-    .to('.title-word', {
-        y: 0,
-        opacity: 1,
-        duration: 1.2,
-        stagger: 0.15,
-        delay: 0.3
-    })
-    .to('.hero-subtitle', {
-        y: 0,
-        opacity: 1,
-        duration: 0.8
-    }, '-=0.6')
-    .to('.hero-stats', {
-        y: 0,
-        opacity: 1,
-        duration: 0.8
-    }, '-=0.5')
-    .to('.hero-tag', {
-        opacity: 1,
-        duration: 0.6
-    }, '-=0.8');
+// Hero entrance — short and parallel so the name and photo show up right away.
+// On a slow load (scripts arrive late) skip the intro: the CSS fallback in
+// style.css has already revealed the hero and replaying it would flash.
+const heroIntroLate = performance.now() > 2500;
+if (heroIntroLate) {
+    gsap.set('.title-word, .hero-subtitle, .hero-stats, .hero-tag', { y: 0, opacity: 1 });
+} else {
+    const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    heroTl
+        .from('.hero-photo', {
+            x: -40,
+            opacity: 0,
+            duration: 0.8
+        }, 0)
+        .to('.title-word', {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.1
+        }, 0)
+        .to('.hero-subtitle', {
+            y: 0,
+            opacity: 1,
+            duration: 0.6
+        }, 0.3)
+        .to('.hero-stats', {
+            y: 0,
+            opacity: 1,
+            duration: 0.6
+        }, 0.4)
+        .to('.hero-tag', {
+            opacity: 1,
+            duration: 0.5
+        }, 0.2);
+}
 
 // Brick wall parallax
 gsap.to('.hero-brick-wall', {
