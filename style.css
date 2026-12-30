@@ -1028,6 +1028,12 @@ body::after {
     display: block;
 }
 
+.exp-company a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .exp-date {
     font-size: 13px;
     color: var(--gray);
