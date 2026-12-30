@@ -1028,6 +1028,12 @@ body::after {
     display: block;
 }
 
+.exp-company a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .exp-date {
     font-size: 13px;
     color: var(--gray);
@@ -1318,6 +1324,10 @@ body::after {
 .exp-gallery.sales-gallery img.bot-shot {
     width: 112px;
     object-position: center top;
+}
+
+.exp-gallery.sales-gallery img.bot-shot.pair-shot {
+    width: 150px;
 }
 
 .exp-gallery img:hover,
@@ -2391,6 +2401,9 @@ body::after {
     .exp-gallery.mirror-gallery img.bot-shot,
     .exp-gallery.sales-gallery img.bot-shot {
         width: 112px;
+    }
+    .exp-gallery.sales-gallery img.bot-shot.pair-shot {
+        width: 150px;
     }
     .exp-header {
         flex-direction: column;
