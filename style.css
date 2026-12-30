@@ -1326,6 +1326,10 @@ body::after {
     object-position: center top;
 }
 
+.exp-gallery.sales-gallery img.bot-shot.pair-shot {
+    width: 150px;
+}
+
 .exp-gallery img:hover,
 .exp-gallery > video:hover,
 .exp-gallery .gallery-video-tile:hover {
@@ -2397,6 +2401,9 @@ body::after {
     .exp-gallery.mirror-gallery img.bot-shot,
     .exp-gallery.sales-gallery img.bot-shot {
         width: 112px;
+    }
+    .exp-gallery.sales-gallery img.bot-shot.pair-shot {
+        width: 150px;
     }
     .exp-header {
         flex-direction: column;
